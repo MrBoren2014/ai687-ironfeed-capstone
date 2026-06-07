@@ -1,0 +1,22 @@
+{
+  "name": "ai687-ironfeed-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "AI687_PACKAGE_ROOT=$PWD AI687_DEMO_PORT=${AI687_DEMO_PORT:-4177} tsx live_reenactment_demo/server.ts",
+    "check": "python3 -m json.tool cases/v1_frozen_30.json >/dev/null && python3 -m json.tool live_reenactment_demo/live_demo_cases.json >/dev/null",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.19.2",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

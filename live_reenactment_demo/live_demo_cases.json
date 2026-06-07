@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "IronFeed",
+    "subtitle": "Source-Grounded Nutrition Resolution",
+    "model": "Gemini 3.1 Flash Lite",
+    "benchmark": "live AI687 reenactment / 5 frozen cases / seed 1",
+    "mode": "Live API",
+    "explanation": "Every run button calls the local demo API. The API runs Gemini baselines, source-backed IronFeed adapters, or the constrained resolver path."
+  },
+  "pipelines": {
+    "A": {
+      "name": "Plain LLM",
+      "desc": "Gemini, no tools"
+    },
+    "B": {
+      "name": "LLM + Web Search",
+      "desc": "Gemini + Google Search grounding"
+    },
+    "C": {
+      "name": "IronFeed",
+      "desc": "Evidence routing and official-source lookup"
+    }
+  },
+  "tierColors": {
+    "exact_official": "#2E7D55",
+    "corroborated_web": "#2F6DB0",
+    "llm_estimate": "#C9821E",
+    "unresolved": "#8A8A86",
+    "constrained_confirmed": "#2E7D55"
+  },
+  "meals": [
+    {
+      "id": "barcode",
+      "caseId": "barcode_simply_asia_thai_peanut_noodle_0737628064502",
+      "label": "Packaged food",
+      "type": "Barcode input",
+      "icon": "barcode",
+      "img": null,
+      "input": "Barcode 0737628064502 (Simply Asia Thai peanut noodle kit)",
+      "gt": {
+        "calories": 200,
+        "protein": 5,
+        "carbs": 37,
+        "fat": 4
+      },
+      "expectedOutcome": null,
+      "expectedTier": "exact_official",
+      "isHome": false,
+      "isAmbiguous": false,
+      "note": "The barcode lane should not be guessed. IronFeed routes to Open Food Facts and returns the verified label macros."
+    },
+    {
+      "id": "ingredient",
+      "caseId": "usda_chicken_rice_broccoli",
+      "label": "Weighed ingredients",
+      "type": "Text input",
+      "icon": "scale",
+      "img": null,
+      "input": "200g cooked chicken breast, 150g cooked white rice, 100g steamed broccoli",
+      "gt": {
+        "calories": 544,
+        "protein": 70.62,
+        "carbs": 49.48,
+        "fat": 7.31
+      },
+      "expectedOutcome": null,
+      "expectedTier": "exact_official",
+      "isHome": false,
+      "isAmbiguous": false,
+      "note": "Explicit gram weights are the clean deterministic lane: USDA records plus code math."
+    },
+    {
+      "id": "chain",
+      "caseId": "chain_mcdonalds_big_mac_image",
+      "label": "McDonald's Big Mac",
+      "type": "Chain restaurant (photo)",
+      "icon": null,
+      "img": "/cases/images/chain_mcdonalds_big_mac.jpg",
+      "input": "images/chain_mcdonalds_big_mac.jpg",
+      "gt": {
+        "calories": 580,
+        "protein": 25,
+        "carbs": 45,
+        "fat": 34
+      },
+      "expectedOutcome": null,
+      "expectedTier": "exact_official",
+      "isHome": false,
+      "isAmbiguous": false,
+      "note": "Restaurant photos route to first-party chain nutrition when the item is recognizable."
+    },
+    {
+      "id": "home",
+      "caseId": "home_greek_yogurt_banana_oats_image",
+      "label": "Home-prepared bowl",
+      "type": "Home-cooked (photo)",
+      "icon": null,
+      "img": "/cases/images/home_greek_yogurt_banana_oats.png",
+      "input": "Photo of Greek yogurt, banana, and oats",
+      "gt": {
+        "calories": 294.2,
+        "protein": 20.5,
+        "carbs": 48.57,
+        "fat": 2.84
+      },
+      "expectedOutcome": null,
+      "expectedTier": "llm_estimate",
+      "isHome": true,
+      "isAmbiguous": false,
+      "note": "For this home photo, IronFeed uses the constrained resolver research path: identify visible ingredients, confirm them against the frozen case, estimate gram portions, then calculate macros with USDA values in code."
+    },
+    {
+      "id": "ambiguous",
+      "caseId": "ambig_unidentifiable_stew_image",
+      "label": "Unidentifiable dish",
+      "type": "Ambiguous (photo)",
+      "icon": null,
+      "img": "/cases/images/ambiguous_unidentifiable_stew.png",
+      "input": "Photo of an obscured stew with no identifiable ingredients",
+      "gt": null,
+      "expectedOutcome": "unresolved",
+      "expectedTier": "unresolved",
+      "isHome": false,
+      "isAmbiguous": true,
+      "note": "A good nutrition system should know when not to guess. The win here is refusing or asking for clarification."
+    }
+  ]
+}

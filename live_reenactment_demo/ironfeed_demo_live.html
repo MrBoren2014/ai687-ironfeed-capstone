@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronFeed Live Research Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap');
+  :root{
+    --surface:#F4F1EA; --ink:#1C1B18; --ink2:#56534B; --line:#D8D3C7;
+    --card:#FBFAF6; --signal:#E0732A; --signal-soft:#F6E3D2;
+    --green:#2E7D55; --blue:#2F6DB0; --amber:#C9821E; --gray:#8A8A86;
+    --win:#E0732A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--surface);color:var(--ink);font-family:'Sora',sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(var(--line) 0.5px,transparent 0.5px);
+    background-size:22px 22px;background-position:-11px -11px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 24px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:8px}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:42px;letter-spacing:-.02em;line-height:1}
+  .sub{font-size:15px;color:var(--ink2);font-weight:400}
+  .meta{margin-top:10px;font-family:'Space Mono',monospace;font-size:11px;
+    color:var(--ink2);letter-spacing:.02em;text-transform:uppercase}
+  .meta span{color:var(--signal)}
+  .prompt{margin:30px 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink2)}
+  /* meal picker */
+  .meals{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:760px){.meals{grid-template-columns:repeat(2,1fr)}}
+  .meal{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:12px;cursor:pointer;transition:all .18s ease;text-align:left;position:relative;overflow:hidden}
+  .meal:hover{border-color:var(--ink);transform:translateY(-3px);
+    box-shadow:5px 7px 0 rgba(28,27,24,.08)}
+  .meal.active{border-color:var(--signal);box-shadow:4px 5px 0 var(--signal-soft)}
+  .meal .thumb{width:100%;height:74px;border-radius:8px;overflow:hidden;margin-bottom:9px;
+    background:#EEE9DD;display:flex;align-items:center;justify-content:center}
+  .meal .thumb img{width:100%;height:100%;object-fit:cover}
+  .meal .ico{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink2);
+    display:flex;flex-direction:column;align-items:center;gap:6px}
+  .meal .ico svg{width:30px;height:30px}
+  .meal .ml{font-size:13px;font-weight:600;line-height:1.2}
+  .meal .mt{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--ink2);
+    text-transform:uppercase;letter-spacing:.03em;margin-top:3px}
+  /* stage */
+  .stage{margin-top:34px;min-height:120px}
+  .empty{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink2);
+    text-align:center;padding:60px 20px;border:1.5px dashed var(--line);border-radius:16px}
+  .inputline{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink2);
+    margin-bottom:18px;padding:10px 14px;background:var(--card);border-radius:10px;
+    border-left:3px solid var(--signal)}
+  .inputline b{color:var(--ink)}
+  .gt{background:var(--ink);color:var(--surface);border-radius:14px;padding:16px 20px;margin-bottom:18px}
+  .gt .lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;opacity:.7;margin-bottom:8px}
+  .macros{display:flex;gap:26px;flex-wrap:wrap}
+  .macro{display:flex;flex-direction:column}
+  .macro .v{font-family:'Space Mono',monospace;font-size:24px;font-weight:700}
+  .macro .k{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
+  /* pipeline columns */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .col{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;
+    opacity:0;transform:translateY(14px);animation:rise .5s ease forwards;position:relative}
+  .col:nth-child(1){animation-delay:.05s}
+  .col:nth-child(2){animation-delay:.16s}
+  .col:nth-child(3){animation-delay:.27s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  .col.win{border-color:var(--win);border-width:2px;box-shadow:5px 6px 0 var(--signal-soft)}
+  .col .pn{font-family:'Fraunces',serif;font-weight:600;font-size:19px}
+  .col .pd{font-size:11.5px;color:var(--ink2);margin-top:2px;min-height:30px}
+  .col .winbadge{position:absolute;top:-11px;right:14px;background:var(--win);color:#fff;
+    font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:3px 9px;
+    border-radius:20px;letter-spacing:.05em}
+  .acc{margin:16px 0 4px;display:flex;align-items:baseline;gap:8px}
+  .acc .num{font-family:'Space Mono',monospace;font-size:34px;font-weight:700;line-height:1}
+  .acc .pct{font-size:14px;color:var(--ink2)}
+  .bar{height:7px;background:#E7E2D6;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+  .bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--ink2);
+    transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .col.win .bar i{background:var(--win)}
+  .statline{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink2);
+    display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--line)}
+  .statline b{color:var(--ink)}
+  .tier{margin-top:12px;display:inline-flex;align-items:center;gap:7px;
+    font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;padding:5px 11px;
+    border-radius:20px;color:#fff;letter-spacing:.03em}
+  .tier .dot{width:7px;height:7px;border-radius:50%;background:#fff}
+  .note{margin-top:18px;font-size:13.5px;color:var(--ink2);line-height:1.6;
+    border-left:3px solid var(--line);padding-left:14px}
+  /* resolver reveal */
+  .resolver{margin-top:20px}
+  .rbtn{background:var(--ink);color:var(--surface);border:none;font-family:'Sora',sans-serif;
+    font-weight:600;font-size:14px;padding:13px 22px;border-radius:30px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:9px;transition:all .18s}
+  .rbtn:hover{background:var(--signal);transform:translateY(-2px)}
+  .rbtn svg{width:16px;height:16px}
+  .rpanel{margin-top:18px;background:var(--card);border:1.5px solid var(--signal);
+    border-radius:16px;padding:22px;display:none}
+  .rpanel.show{display:block;animation:rise .4s ease forwards}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 20px}
+  @media(max-width:680px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px;
+    opacity:.25;transition:all .4s}
+  .step.lit{opacity:1;border-color:var(--signal);box-shadow:3px 4px 0 var(--signal-soft)}
+  .step .sn{font-family:'Space Mono',monospace;font-size:10px;color:var(--signal);font-weight:700}
+  .step .st{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin:3px 0}
+  .step .sd{font-size:11.5px;color:var(--ink2);line-height:1.4}
+  .jump{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px;
+    font-family:'Space Mono',monospace}
+  .jump .from{font-size:26px;color:var(--ink2);text-decoration:line-through}
+  .jump .arrow{font-size:22px;color:var(--signal)}
+  .jump .to{font-size:40px;font-weight:700;color:var(--green)}
+  .jump .to.pop{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .rdiag{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:14px}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;
+    font-family:'Space Mono',monospace;font-size:10.5px;color:var(--ink2);line-height:1.7}
+</style>
+<style>
+  .macrocmp{margin:12px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(244,241,234,.45)}
+  .macrocmp.emptycmp{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink2);padding:10px}
+  .mrow{display:grid;grid-template-columns:54px 70px 1fr;gap:8px;align-items:baseline;padding:6px 8px;border-top:1px solid var(--line);font-family:'Space Mono',monospace;font-size:10.5px}
+  .mrow:first-child{border-top:none}
+  .mrow span{text-transform:uppercase;color:var(--ink2)}
+  .mrow b{color:var(--ink);font-size:12px}
+  .mrow em{font-style:normal;color:var(--ink2);font-size:9.5px}
+  .runbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 0 18px;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink2);font-size:12px;flex-wrap:wrap}
+  .livebadge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--signal);color:#fff;border-radius:20px;padding:5px 10px}
+  .livebadge.idle{background:var(--ink2)}
+  .mini{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:7px 12px;font-family:'Space Mono',monospace;font-size:10px;cursor:pointer}
+  .skeleton{height:18px;background:linear-gradient(90deg,#E7E2D6,#F4F1EA,#E7E2D6);border-radius:6px;margin-top:18px;animation:pulse 1.2s ease-in-out infinite}
+  .skeleton.short{width:62%}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .errorbox{margin-top:10px;font-family:'Space Mono',monospace;font-size:10px;color:#9B2C2C;background:#F8E7E0;border:1px solid #E1B4A6;border-radius:8px;padding:8px;max-height:86px;overflow:auto}
+  .rcompare{display:grid;grid-template-columns:1fr;gap:10px;margin:4px 0 16px}
+  .rmacro{border:1px solid var(--line);border-radius:10px;background:rgba(244,241,234,.55);padding:12px}
+  .rmacro .rlbl{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-bottom:8px}
+  .rmacro span{display:inline-block;margin-right:12px;font-family:'Space Mono',monospace;font-size:11px}
+  .rmacro small{display:block;margin-top:8px;color:var(--ink2)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>IronFeed</h1>
+      <span class="sub">Source-Grounded Nutrition Resolution</span>
+    </div>
+    <div class="meta">Model: <span id="m-model"></span> &nbsp;/&nbsp; <span id="m-bench"></span> &nbsp;/&nbsp; live API calls on every run</div>
+  </header>
+  <div class="prompt">Pick a meal, then run the live research pipelines</div>
+  <div class="meals" id="meals"></div>
+  <div class="stage" id="stage">
+    <div class="empty">Select a meal above. The run button will call Gemini and IronFeed live.</div>
+  </div>
+  <footer>
+    LIVE AI687 DEMO / each run calls the local demo API and runs the research pipeline for one frozen case.<br>
+    Plain LLM and LLM+Search call Gemini 3.1 Flash Lite. IronFeed calls source-backed research adapters for official lanes and the constrained resolver research path for home-prepared photos.<br>
+    This isolated package does not import or modify GemFit production routing.
+  </footer>
+</div>
+<script>
+// UI shell. /api/run-case does the live work for the selected frozen case.
+const DATA = {"meta":{"title":"IronFeed","subtitle":"Source-Grounded Nutrition Resolution","model":"Gemini 3.1 Flash Lite","benchmark":"live AI687 reenactment / 5 frozen cases / seed 1","mode":"Live API","explanation":"Every run button calls the local demo API. The API runs Gemini baselines, source-backed IronFeed adapters, or the constrained resolver path."},"pipelines":{"A":{"name":"Plain LLM","desc":"Gemini, no tools"},"B":{"name":"LLM + Web Search","desc":"Gemini + Google Search grounding"},"C":{"name":"IronFeed","desc":"Evidence routing and official-source lookup"}},"tierColors":{"exact_official":"#2E7D55","corroborated_web":"#2F6DB0","llm_estimate":"#C9821E","unresolved":"#8A8A86","constrained_confirmed":"#2E7D55"},"meals":[{"id":"barcode","caseId":"barcode_simply_asia_thai_peanut_noodle_0737628064502","label":"Packaged food","type":"Barcode input","icon":"barcode","img":null,"input":"Barcode 0737628064502 (Simply Asia Thai peanut noodle kit)","gt":{"calories":200,"protein":5,"carbs":37,"fat":4},"expectedOutcome":null,"expectedTier":"exact_official","isHome":false,"isAmbiguous":false,"note":"The barcode lane should not be guessed. IronFeed routes to Open Food Facts and returns the verified label macros."},{"id":"ingredient","caseId":"usda_chicken_rice_broccoli","label":"Weighed ingredients","type":"Text input","icon":"scale","img":null,"input":"200g cooked chicken breast, 150g cooked white rice, 100g steamed broccoli","gt":{"calories":544,"protein":70.62,"carbs":49.48,"fat":7.31},"expectedOutcome":null,"expectedTier":"exact_official","isHome":false,"isAmbiguous":false,"note":"Explicit gram weights are the clean deterministic lane: USDA records plus code math."},{"id":"chain","caseId":"chain_mcdonalds_big_mac_image","label":"McDonald's Big Mac","type":"Chain restaurant (photo)","icon":null,"img":"/cases/images/chain_mcdonalds_big_mac.jpg","input":"images/chain_mcdonalds_big_mac.jpg","gt":{"calories":580,"protein":25,"carbs":45,"fat":34},"expectedOutcome":null,"expectedTier":"exact_official","isHome":false,"isAmbiguous":false,"note":"Restaurant photos route to first-party chain nutrition when the item is recognizable."},{"id":"home","caseId":"home_greek_yogurt_banana_oats_image","label":"Home-prepared bowl","type":"Home-cooked (photo)","icon":null,"img":"/cases/images/home_greek_yogurt_banana_oats.png","input":"Photo of Greek yogurt, banana, and oats","gt":{"calories":294.2,"protein":20.5,"carbs":48.57,"fat":2.84},"expectedOutcome":null,"expectedTier":"llm_estimate","isHome":true,"isAmbiguous":false,"note":"For this home photo, IronFeed uses the constrained resolver research path: identify visible ingredients, confirm them against the frozen case, estimate gram portions, then calculate macros with USDA values in code."},{"id":"ambiguous","caseId":"ambig_unidentifiable_stew_image","label":"Unidentifiable dish","type":"Ambiguous (photo)","icon":null,"img":"/cases/images/ambiguous_unidentifiable_stew.png","input":"Photo of an obscured stew with no identifiable ingredients","gt":null,"expectedOutcome":"unresolved","expectedTier":"unresolved","isHome":false,"isAmbiguous":true,"note":"A good nutrition system should know when not to guess. The win here is refusing or asking for clarification."}]};
+const tierLabel = {exact_official:"exact official",corroborated_web:"corroborated web",llm_estimate:"llm estimate",unresolved:"unresolved",constrained_confirmed:"constrained confirmed"};
+const macroLabels = {calories:"cal",protein:"protein",carbs:"carbs",fat:"fat"};
+let selectedIndex = null;
+let activeRuns = new Map();
+
+function fmt(value, digits=1){
+  if(value===null || value===undefined || Number.isNaN(Number(value))) return "-";
+  const num = Number(value);
+  return Number.isInteger(num) ? String(num) : num.toFixed(digits).replace(/\.0$/,"");
+}
+function fmtMacro(key, value){
+  const unit = key === "calories" ? "" : "g";
+  return fmt(value)+unit;
+}
+function fmtMoney(value){
+  if(value===null || value===undefined) return "-";
+  return "$"+Number(value).toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+}
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function iconSVG(kind){
+  if(kind==="barcode") return '<svg viewBox="0 0 40 40" fill="none" stroke="#56534B" stroke-width="2.4"><path d="M6 8v24M12 8v24M16 8v24M22 8v24M26 8v24M30 8v24M34 8v24"/></svg>';
+  if(kind==="scale") return '<svg viewBox="0 0 40 40" fill="none" stroke="#56534B" stroke-width="2.2"><path d="M20 6v6M8 12h24M11 12l-5 11h10zM29 12l-5 11h10zM14 32h12M20 12v20"/></svg>';
+  return '';
+}
+function mealCard(m,i){
+  const thumb = m.img
+    ? '<div class="thumb"><img src="'+m.img+'" alt=""></div>'
+    : '<div class="thumb"><div class="ico">'+iconSVG(m.icon)+'</div></div>';
+  return '<button class="meal" data-i="'+i+'">'+thumb+
+    '<div class="ml">'+escapeHtml(m.label)+'</div><div class="mt">'+escapeHtml(m.type)+'</div></button>';
+}
+function macroRow(gt, expectedOutcome){
+  if(!gt) return '<div class="macros"><div class="macro"><div class="v">'+escapeHtml(expectedOutcome || "-")+'</div><div class="k">expected outcome</div></div></div>';
+  return '<div class="macros">'+['calories','protein','carbs','fat'].map(k=>
+    '<div class="macro"><div class="v">'+fmtMacro(k, gt[k])+'</div><div class="k">'+macroLabels[k]+'</div></div>'
+  ).join('')+'</div>';
+}
+function macroCompare(result, gt){
+  if(!result || !result.returned_macros){
+    return '<div class="macrocmp emptycmp">No numeric macros returned.</div>';
+  }
+  return '<div class="macrocmp">'+['calories','protein','carbs','fat'].map(k=>{
+    const err = result.macro_mape_pct ? result.macro_mape_pct[k] : null;
+    return '<div class="mrow"><span>'+macroLabels[k]+'</span><b>'+fmtMacro(k,result.returned_macros[k])+'</b>'+
+      (gt ? '<em>truth '+fmtMacro(k,gt[k])+(err!==null ? ' / err '+fmt(err)+'%' : '')+'</em>' : '<em>returned by pipeline</em>')+
+      '</div>';
+  }).join('')+'</div>';
+}
+function resultLabel(result, hasTruth){
+  if(!result) return "...";
+  if(hasTruth && result.accuracy_pct!==null) return fmt(result.accuracy_pct);
+  if(result.unresolved) return "OK";
+  return result.status === "error" ? "ERR" : "EST";
+}
+function toolMode(key, result){
+  if(key === "A") return "Gemini only, no tools";
+  if(key === "B"){
+    const tools = result?.response_metadata?.tools_enabled || ["googleSearch"];
+    const queries = result?.response_metadata?.search_query_count;
+    return tools.includes("googleSearch")
+      ? "Google Search enabled"+(queries!==undefined ? " / "+queries+" queries" : "")
+      : "search unavailable";
+  }
+  if(result?.response_metadata?.source) return result.response_metadata.source;
+  if(result?.response_metadata?.constrained_resolver) return "constrained resolver + USDA";
+  if(result?.response_metadata?.deterministic_path) return "deterministic USDA math";
+  return "IronFeed evidence path";
+}
+function pipelineColumn(key, meal, result, winnerKey){
+  const base = DATA.pipelines[key];
+  const hasTruth = Boolean(meal.gt);
+  const name = result?.display_name || base.name;
+  const desc = key === "C" && meal.isHome
+    ? "Constrained confirmation + USDA math"
+    : base.desc;
+  const isWin = winnerKey === key;
+  const label = resultLabel(result, hasTruth);
+  const barW = result && hasTruth && result.accuracy_pct!==null ? result.accuracy_pct : (result?.unresolved ? 100 : 18);
+  const statusText = !result ? "waiting" : result.status === "error" ? "error" : result.unresolved ? "unresolved / manual review" : "numeric result returned";
+  const metricLine = result && hasTruth && result.mape_pct!==null
+    ? '<div class="statline"><span>MAPE</span><b>'+fmt(result.mape_pct)+'%</b></div>'
+    : '<div class="statline"><span>expected</span><b>'+escapeHtml(meal.expectedOutcome || "numeric macros")+'</b></div>';
+  const outcomeLine = '<div class="statline"><span>status</span><b>'+escapeHtml(statusText)+'</b></div>';
+  let tierHtml = "";
+  if(key==="C" && result){
+    const tier = result.returned_provenance_tier || meal.expectedTier || "unresolved";
+    const col = DATA.tierColors[tier] || "#8A8A86";
+    tierHtml = '<div class="tier" style="background:'+col+'"><span class="dot"></span>'+escapeHtml(tierLabel[tier] || tier)+'</div>';
+  }
+  const liveLine = result
+    ? '<div class="statline"><span>API</span><b>'+escapeHtml(result.error ? "failed" : "called live")+'</b></div>'
+    : '<div class="statline"><span>API</span><b>not run yet</b></div>';
+  const toolLine = '<div class="statline"><span>mode</span><b>'+escapeHtml(toolMode(key, result))+'</b></div>';
+  return '<div class="col'+(isWin?' win':'')+'">'+
+    (isWin?'<div class="winbadge">WINNER</div>':'')+
+    '<div class="pn">'+escapeHtml(name)+'</div><div class="pd">'+escapeHtml(desc)+'</div>'+
+    '<div class="acc"><span class="num" data-acc="'+label+'">'+(Number.isFinite(Number(label))?'0.0':label)+'</span>'+
+      (hasTruth && result?.accuracy_pct!==null ? '<span class="pct">% accuracy</span>' : '<span class="pct"> outcome</span>')+'</div>'+
+    '<div class="bar"><i data-w="'+barW+'"></i></div>'+
+    macroCompare(result, meal.gt)+metricLine+
+    '<div class="statline"><span>latency</span><b>'+fmt(result?.latency_ms,0)+' ms</b></div>'+
+    '<div class="statline"><span>cost</span><b>'+fmtMoney(result?.estimated_cost_usd)+'</b></div>'+
+    liveLine+toolLine+outcomeLine+tierHtml+
+    (result?.error ? '<div class="errorbox">'+escapeHtml(result.error)+'</div>' : '')+
+    '</div>';
+}
+function resolverMacroBlock(label, result){
+  if(!result || !result.returned_macros) return "";
+  return '<div class="rmacro"><div class="rlbl">'+escapeHtml(label)+'</div>'+
+    '<div>'+['calories','protein','carbs','fat'].map(k=>'<span><b>'+fmtMacro(k,result.returned_macros[k])+'</b> '+macroLabels[k]+'</span>').join('')+'</div>'+
+    '<small>'+fmt(result.accuracy_pct)+'% accuracy / '+fmt(result.mape_pct)+'% MAPE / '+(result.unresolved?'unresolved':'resolved')+' / '+fmt(result.latency_ms,0)+' ms</small></div>';
+}
+function renderResolver(meal, result){
+  if(!meal.isHome || !result?.response_metadata?.step_stream) return "";
+  const steps = result.response_metadata.step_stream;
+  return '<div class="resolver">'+
+    '<button class="rbtn" id="runResolver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Show constrained steps</button>'+
+    '<div class="rpanel" id="rpanel">'+
+      '<div class="steps">'+steps.map((s,idx)=>
+        '<div class="step" data-s="'+idx+'"><div class="sn">STEP '+(idx+1)+'</div><div class="st">'+escapeHtml(s.t)+'</div><div class="sd">'+escapeHtml(s.d)+'</div></div>'
+      ).join('')+'</div>'+
+      '<div class="rcompare">'+resolverMacroBlock("Constrained resolver", result)+'</div>'+
+      '<div class="rdiag">Research path: the model identifies food, the benchmark simulates user confirmation from the frozen case, portions are estimated from the plate/photo, and USDA math runs in code.</div>'+
+    '</div></div>';
+}
+function loadingColumns(){
+  return '<div class="cols">'+["Plain LLM","LLM + Web Search","IronFeed"].map((name,idx)=>
+    '<div class="col'+(idx===2?' win':'')+' loading"><div class="pn">'+name+'</div><div class="pd">Calling live API...</div><div class="skeleton"></div><div class="skeleton short"></div><div class="skeleton"></div></div>'
+  ).join('')+'</div>';
+}
+function renderMeal(i, state="idle"){
+  selectedIndex = i;
+  const meal = DATA.meals[i];
+  const run = activeRuns.get(meal.caseId);
+  let html = '<div class="inputline"><b>Input:</b> '+escapeHtml(meal.input)+'</div>';
+  html += '<div class="gt"><div class="lbl">'+(meal.gt ? 'Ground truth (verified)' : 'Expected benchmark outcome')+'</div>'+macroRow(meal.gt, meal.expectedOutcome)+'</div>';
+  if(state === "loading"){
+    html += '<div class="runbar"><span class="livebadge">LIVE API CALL IN PROGRESS</span><span>Running Gemini, Gemini+Search, and IronFeed now.</span></div>';
+    html += loadingColumns();
+  } else if(run?.payload){
+    const results = run.payload.results;
+    // Render the live results returned by the local API for this frozen case.
+    html += '<div class="runbar"><span class="livebadge">LIVE API COMPLETE</span><span>Returned '+escapeHtml(run.payload.generated_at)+' / seed '+escapeHtml(run.payload.seed)+'</span><button class="mini" id="runAgain">Run again</button></div>';
+    if(run.payload.winner){
+      html += '<div class="runbar"><span class="livebadge idle">WINNER: '+escapeHtml(run.payload.winner.pipeline || "none")+'</span><span>'+escapeHtml(run.payload.winner.reason || "")+'</span></div>';
+    }
+    const winnerKey = run.payload.winner?.pipeline || null;
+    html += '<div class="cols">'+pipelineColumn("A", meal, results.A, winnerKey)+pipelineColumn("B", meal, results.B, winnerKey)+pipelineColumn("C", meal, results.C, winnerKey)+'</div>';
+    html += '<div class="note">'+escapeHtml(meal.note)+'</div>';
+    html += renderResolver(meal, results.C);
+  } else {
+    html += '<div class="runbar"><span class="livebadge idle">READY</span><span>This button calls the research pipeline for this frozen case.</span><button class="rbtn" id="runLive">Run live pipelines</button></div>';
+    html += '<div class="note">'+escapeHtml(meal.note)+'</div>';
+  }
+  document.getElementById('stage').innerHTML = html;
+  wireStageButtons(meal);
+  animateStage();
+}
+function animateStage(){
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('#stage .bar i').forEach(b=>{ b.style.width = b.dataset.w+'%'; });
+    document.querySelectorAll('#stage .acc .num').forEach(n=>{
+      const target = parseFloat(n.dataset.acc);
+      if(isNaN(target)) return;
+      let cur=0; const step=target/28;
+      const tick=()=>{ cur+=step; if(cur>=target){n.textContent=target.toFixed(1);return;}
+        n.textContent=cur.toFixed(1); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  });
+}
+function wireStageButtons(meal){
+  const runBtn = document.getElementById('runLive') || document.getElementById('runAgain');
+  if(runBtn) runBtn.addEventListener('click',()=>runLiveMeal(meal));
+  const resolverBtn = document.getElementById('runResolver');
+  if(resolverBtn){
+    resolverBtn.addEventListener('click',()=>{
+      const panel=document.getElementById('rpanel'); panel.classList.add('show');
+      resolverBtn.style.display='none';
+      const steps=panel.querySelectorAll('.step');
+      // Replay the constrained resolver steps after the API response is back.
+      steps.forEach((s,idx)=> setTimeout(()=>s.classList.add('lit'), 350*(idx+1)));
+    });
+  }
+}
+async function runLiveMeal(meal){
+  // This call runs the three research paths on the server.
+  activeRuns.set(meal.caseId, {loading:true});
+  renderMeal(selectedIndex, "loading");
+  try{
+    const response = await fetch('/api/run-case', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Cache-Control':'no-store'},
+      body: JSON.stringify({caseId: meal.caseId, seed: 1, nonce: Date.now()})
+    });
+    const payload = await response.json();
+    if(!response.ok) throw new Error(payload.error || 'Live run failed');
+    activeRuns.set(meal.caseId, {payload});
+  }catch(error){
+    activeRuns.set(meal.caseId, {payload:{generated_at:new Date().toISOString(), seed:1, results:{
+      A:{display_name:"Plain LLM",status:"error",error:String(error),returned_macros:null,accuracy_pct:null,mape_pct:null,latency_ms:0,estimated_cost_usd:null,unresolved:true},
+      B:{display_name:"LLM + Web Search",status:"error",error:String(error),returned_macros:null,accuracy_pct:null,mape_pct:null,latency_ms:0,estimated_cost_usd:null,unresolved:true},
+      C:{display_name:"IronFeed",status:"error",error:String(error),returned_macros:null,accuracy_pct:null,mape_pct:null,latency_ms:0,estimated_cost_usd:null,unresolved:true,returned_provenance_tier:"unresolved"}
+    }}});
+  }
+  renderMeal(selectedIndex);
+}
+document.getElementById('m-model').textContent = DATA.meta.model;
+document.getElementById('m-bench').textContent = DATA.meta.benchmark;
+document.querySelector('.meta').innerHTML = 'Model: <span id="m-model">'+escapeHtml(DATA.meta.model)+'</span> &nbsp;/&nbsp; <span id="m-bench">'+escapeHtml(DATA.meta.benchmark)+'</span> &nbsp;/&nbsp; live API calls on every run';
+const mealsEl=document.getElementById('meals');
+mealsEl.innerHTML = DATA.meals.map((m,i)=>mealCard(m,i)).join('');
+mealsEl.querySelectorAll('.meal').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    mealsEl.querySelectorAll('.meal').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMeal(parseInt(btn.dataset.i));
+  });
+});
+</script>
+</body>
+</html>

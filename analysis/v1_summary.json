@@ -1,0 +1,3335 @@
+{
+  "generated_at": "2026-05-23T20:24:59.187048+00:00",
+  "raw_result_paths": {
+    "cold": "results/cold_run_corrected_primary_2026-05-23T19-43-33-313Z.json",
+    "warm": "results/warm_run_corrected_primary_2026-05-23T19-43-33-313Z.json",
+    "repro_cold": "results/cold_run_corrected_repro_2026-05-23T20-04-55-032Z.json",
+    "repro_warm": "results/warm_run_corrected_repro_2026-05-23T20-04-55-032Z.json"
+  },
+  "method_notes": [
+    "MAPE and accuracy are computed over numeric ground-truth cases; missing/unresolved numeric answers are penalized as 100% macro error for headline MAPE.",
+    "Accuracy is the mean bounded per-macro closeness score, max(0, 100 - absolute percentage error), rather than max(0, 100 - aggregate MAPE). This prevents a few extreme misses from collapsing a pipeline with numeric responses to literal zero while preserving MAPE separately.",
+    "Macros with zero ground truth are skipped for MAPE division and checked with a 1g absolute tolerance for near-exact.",
+    "Three seeds provide variance estimates only and are not sufficient for statistical significance claims."
+  ],
+  "cold_start_30": {
+    "pipelines": {
+      "A_plain_gemini": {
+        "evaluation_count": 90,
+        "truth_evaluation_count": 75,
+        "accuracy_pct": {
+          "mean": 70.2682,
+          "ci95": 0.3846,
+          "low": 69.8837,
+          "high": 70.6528,
+          "n": 3,
+          "seed_values": [
+            70.4238,
+            70.1143,
+            70.2666
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 105.8545,
+          "ci95": 1.1888,
+          "low": 104.6657,
+          "high": 107.0433,
+          "n": 3,
+          "seed_values": [
+            105.9923,
+            105.3222,
+            106.2491
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 96.6667,
+          "ci95": 0.0,
+          "low": 96.6667,
+          "high": 96.6667,
+          "n": 3,
+          "seed_values": [
+            96.6667,
+            96.6667,
+            96.6667
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 12.0,
+          "ci95": 0.0,
+          "low": 12.0,
+          "high": 12.0,
+          "n": 3,
+          "seed_values": [
+            12.0,
+            12.0,
+            12.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 1439.5556,
+          "ci95": 224.9592,
+          "low": 1214.5963,
+          "high": 1664.5148,
+          "n": 3,
+          "seed_values": [
+            1543.4667,
+            1397.6667,
+            1377.5333
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 1148.8333,
+          "ci95": 44.2731,
+          "low": 1104.5603,
+          "high": 1193.1064,
+          "n": 3,
+          "seed_values": [
+            1167.5,
+            1147.0,
+            1132.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0004,
+          "ci95": 0.0,
+          "low": 0.0004,
+          "high": 0.0004,
+          "n": 3,
+          "seed_values": [
+            0.0004,
+            0.0004,
+            0.0004
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 22.6647,
+            "ci95": 2.7125,
+            "low": 19.9522,
+            "high": 25.3772,
+            "n": 3,
+            "seed_values": [
+              23.9114,
+              22.2036,
+              21.879
+            ]
+          },
+          "protein": {
+            "mean": 66.3793,
+            "ci95": 11.3237,
+            "low": 55.0555,
+            "high": 77.703,
+            "n": 3,
+            "seed_values": [
+              63.6138,
+              63.8838,
+              71.6401
+            ]
+          },
+          "carbs": {
+            "mean": 216.7893,
+            "ci95": 2.8062,
+            "low": 213.9831,
+            "high": 219.5956,
+            "n": 3,
+            "seed_values": [
+              217.8819,
+              216.86,
+              215.6261
+            ]
+          },
+          "fat": {
+            "mean": 117.5848,
+            "ci95": 3.7402,
+            "low": 113.8446,
+            "high": 121.325,
+            "n": 3,
+            "seed_values": [
+              118.5619,
+              118.3415,
+              115.8511
+            ]
+          }
+        }
+      },
+      "B_gemini_grounded": {
+        "evaluation_count": 90,
+        "truth_evaluation_count": 75,
+        "accuracy_pct": {
+          "mean": 78.4315,
+          "ci95": 4.7209,
+          "low": 73.7106,
+          "high": 83.1524,
+          "n": 3,
+          "seed_values": [
+            79.8825,
+            79.1315,
+            76.2805
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 45.4988,
+          "ci95": 5.8253,
+          "low": 39.6734,
+          "high": 51.3241,
+          "n": 3,
+          "seed_values": [
+            43.0915,
+            45.629,
+            47.7757
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 94.4444,
+          "ci95": 4.7811,
+          "low": 89.6633,
+          "high": 99.2256,
+          "n": 3,
+          "seed_values": [
+            93.3333,
+            96.6667,
+            93.3333
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 37.3333,
+          "ci95": 11.4747,
+          "low": 25.8587,
+          "high": 48.808,
+          "n": 3,
+          "seed_values": [
+            40.0,
+            32.0,
+            40.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 3692.0333,
+          "ci95": 3672.6482,
+          "low": 19.3851,
+          "high": 7364.6815,
+          "n": 3,
+          "seed_values": [
+            4997.3667,
+            2086.7333,
+            3992.0
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 2110.6667,
+          "ci95": 412.999,
+          "low": 1697.6677,
+          "high": 2523.6656,
+          "n": 3,
+          "seed_values": [
+            2121.0,
+            1939.5,
+            2271.5
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0234,
+          "ci95": 0.0246,
+          "low": -0.0012,
+          "high": 0.048,
+          "n": 3,
+          "seed_values": [
+            0.034,
+            0.0144,
+            0.0218
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 25.301,
+            "ci95": 6.8307,
+            "low": 18.4702,
+            "high": 32.1317,
+            "n": 3,
+            "seed_values": [
+              22.5789,
+              25.2468,
+              28.0771
+            ]
+          },
+          "protein": {
+            "mean": 28.482,
+            "ci95": 5.1665,
+            "low": 23.3154,
+            "high": 33.6485,
+            "n": 3,
+            "seed_values": [
+              27.6995,
+              26.907,
+              30.8393
+            ]
+          },
+          "carbs": {
+            "mean": 21.4646,
+            "ci95": 6.7716,
+            "low": 14.693,
+            "high": 28.2363,
+            "n": 3,
+            "seed_values": [
+              18.5849,
+              21.8046,
+              24.0044
+            ]
+          },
+          "fat": {
+            "mean": 106.7475,
+            "ci95": 6.9964,
+            "low": 99.751,
+            "high": 113.7439,
+            "n": 3,
+            "seed_values": [
+              103.5028,
+              108.5575,
+              108.1821
+            ]
+          }
+        }
+      },
+      "C_ironfeed": {
+        "evaluation_count": 90,
+        "truth_evaluation_count": 75,
+        "accuracy_pct": {
+          "mean": 87.8231,
+          "ci95": 1.1817,
+          "low": 86.6414,
+          "high": 89.0048,
+          "n": 3,
+          "seed_values": [
+            87.519,
+            87.5791,
+            88.3712
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 16.1664,
+          "ci95": 1.1817,
+          "low": 14.9847,
+          "high": 17.3481,
+          "n": 3,
+          "seed_values": [
+            16.4706,
+            16.4104,
+            15.6183
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 77.7778,
+          "ci95": 4.7811,
+          "low": 72.9967,
+          "high": 82.5589,
+          "n": 3,
+          "seed_values": [
+            76.6667,
+            76.6667,
+            80.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 61.3333,
+          "ci95": 5.7373,
+          "low": 55.596,
+          "high": 67.0707,
+          "n": 3,
+          "seed_values": [
+            60.0,
+            60.0,
+            64.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 15588.7667,
+          "ci95": 1132.6464,
+          "low": 14456.1203,
+          "high": 16721.413,
+          "n": 3,
+          "seed_values": [
+            15555.1333,
+            16060.5667,
+            15150.6
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 8200.1667,
+          "ci95": 966.6377,
+          "low": 7233.529,
+          "high": 9166.8044,
+          "n": 3,
+          "seed_values": [
+            8391.0,
+            7752.5,
+            8457.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0014,
+          "ci95": 0.0,
+          "low": 0.0013,
+          "high": 0.0014,
+          "n": 3,
+          "seed_values": [
+            0.0014,
+            0.0014,
+            0.0013
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 10.259,
+            "ci95": 1.3347,
+            "low": 8.9243,
+            "high": 11.5937,
+            "n": 3,
+            "seed_values": [
+              10.6168,
+              10.5191,
+              9.6412
+            ]
+          },
+          "protein": {
+            "mean": 15.0109,
+            "ci95": 0.529,
+            "low": 14.4819,
+            "high": 15.5399,
+            "n": 3,
+            "seed_values": [
+              15.1243,
+              15.1431,
+              14.7652
+            ]
+          },
+          "carbs": {
+            "mean": 10.2237,
+            "ci95": 1.9562,
+            "low": 8.2676,
+            "high": 12.1799,
+            "n": 3,
+            "seed_values": [
+              10.477,
+              10.8533,
+              9.3408
+            ]
+          },
+          "fat": {
+            "mean": 29.172,
+            "ci95": 1.1697,
+            "low": 28.0023,
+            "high": 30.3417,
+            "n": 3,
+            "seed_values": [
+              29.6641,
+              29.1262,
+              28.7258
+            ]
+          }
+        }
+      }
+    },
+    "per_input_type": {
+      "barcode": {
+        "A_plain_gemini": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 31.9637,
+            "ci95": 4.0855,
+            "low": 27.8782,
+            "high": 36.0492,
+            "n": 3,
+            "seed_values": [
+              33.8454,
+              31.244,
+              30.8017
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 345.7567,
+            "ci95": 18.8356,
+            "low": 326.9211,
+            "high": 364.5923,
+            "n": 3,
+            "seed_values": [
+              339.5973,
+              343.4486,
+              354.2243
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 1120.6,
+            "ci95": 114.9355,
+            "low": 1005.6645,
+            "high": 1235.5355,
+            "n": 3,
+            "seed_values": [
+              1092.6,
+              1095.2,
+              1174.0
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1073.0,
+            "ci95": 167.7066,
+            "low": 905.2934,
+            "high": 1240.7066,
+            "n": 3,
+            "seed_values": [
+              1045.0,
+              1024.0,
+              1150.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0003,
+            "ci95": 0.0,
+            "low": 0.0003,
+            "high": 0.0003,
+            "n": 3,
+            "seed_values": [
+              0.0003,
+              0.0003,
+              0.0003
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 27.6576,
+              "ci95": 1.4343,
+              "low": 26.2233,
+              "high": 29.092,
+              "n": 3,
+              "seed_values": [
+                26.991,
+                27.991,
+                27.991
+              ]
+            },
+            "protein": {
+              "mean": 230.8425,
+              "ci95": 60.4466,
+              "low": 170.3959,
+              "high": 291.289,
+              "n": 3,
+              "seed_values": [
+                214.8425,
+                218.8425,
+                258.8425
+              ]
+            },
+            "carbs": {
+              "mean": 1003.0012,
+              "ci95": 8.8655,
+              "low": 994.1357,
+              "high": 1011.8666,
+              "n": 3,
+              "seed_values": [
+                998.9531,
+                1004.3585,
+                1005.6919
+              ]
+            },
+            "fat": {
+              "mean": 121.5256,
+              "ci95": 8.7219,
+              "low": 112.8037,
+              "high": 130.2476,
+              "n": 3,
+              "seed_values": [
+                117.6026,
+                122.6026,
+                124.3718
+              ]
+            }
+          }
+        },
+        "B_gemini_grounded": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 74.5323,
+            "ci95": 1.6557,
+            "low": 72.8767,
+            "high": 76.188,
+            "n": 3,
+            "seed_values": [
+              73.7779,
+              74.7779,
+              75.0411
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 31.4226,
+            "ci95": 11.1938,
+            "low": 20.2288,
+            "high": 42.6164,
+            "n": 3,
+            "seed_values": [
+              26.2221,
+              34.1545,
+              33.8913
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 93.3333,
+            "ci95": 28.6867,
+            "low": 64.6467,
+            "high": 122.02,
+            "n": 3,
+            "seed_values": [
+              80.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 40.0,
+            "ci95": 0.0,
+            "low": 40.0,
+            "high": 40.0,
+            "n": 3,
+            "seed_values": [
+              40.0,
+              40.0,
+              40.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 9020.8,
+            "ci95": 19732.1887,
+            "low": -10711.3887,
+            "high": 28752.9887,
+            "n": 3,
+            "seed_values": [
+              18165.2,
+              3840.0,
+              5057.2
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 5355.6667,
+            "ci95": 6990.1898,
+            "low": -1634.5231,
+            "high": 12345.8564,
+            "n": 3,
+            "seed_values": [
+              8600.0,
+              3884.0,
+              3583.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0656,
+            "ci95": 0.0224,
+            "low": 0.0432,
+            "high": 0.088,
+            "n": 3,
+            "seed_values": [
+              0.0619,
+              0.0591,
+              0.0759
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 28.0351,
+              "ci95": 15.0795,
+              "low": 12.9555,
+              "high": 43.1146,
+              "n": 3,
+              "seed_values": [
+                21.0526,
+                32.0526,
+                31.0
+              ]
+            },
+            "protein": {
+              "mean": 37.3333,
+              "ci95": 5.7373,
+              "low": 31.596,
+              "high": 43.0707,
+              "n": 3,
+              "seed_values": [
+                40.0,
+                36.0,
+                36.0
+              ]
+            },
+            "carbs": {
+              "mean": 27.4206,
+              "ci95": 13.9557,
+              "low": 13.4649,
+              "high": 41.3763,
+              "n": 3,
+              "seed_values": [
+                20.9341,
+                30.6639,
+                30.6639
+              ]
+            },
+            "fat": {
+              "mean": 32.9015,
+              "ci95": 21.515,
+              "low": 11.3865,
+              "high": 54.4165,
+              "n": 3,
+              "seed_values": [
+                22.9015,
+                37.9015,
+                37.9015
+              ]
+            }
+          }
+        },
+        "C_ironfeed": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 701.2667,
+            "ci95": 530.9189,
+            "low": 170.3478,
+            "high": 1232.1856,
+            "n": 3,
+            "seed_values": [
+              838.0,
+              810.8,
+              455.0
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 636.6667,
+            "ci95": 661.4423,
+            "low": -24.7756,
+            "high": 1298.109,
+            "n": 3,
+            "seed_values": [
+              818.0,
+              761.0,
+              331.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0008,
+            "ci95": 0.0,
+            "low": 0.0008,
+            "high": 0.0008,
+            "n": 3,
+            "seed_values": [
+              0.0008,
+              0.0008,
+              0.0008
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "n": 3,
+              "seed_values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "protein": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "n": 3,
+              "seed_values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "carbs": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "n": 3,
+              "seed_values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "fat": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "n": 3,
+              "seed_values": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "common_ingredient": {
+        "A_plain_gemini": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 86.4206,
+            "ci95": 0.1604,
+            "low": 86.2602,
+            "high": 86.581,
+            "n": 3,
+            "seed_values": [
+              86.3466,
+              86.4655,
+              86.4497
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 13.5794,
+            "ci95": 0.1604,
+            "low": 13.419,
+            "high": 13.7398,
+            "n": 3,
+            "seed_values": [
+              13.6534,
+              13.5345,
+              13.5503
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 1166.0667,
+            "ci95": 135.0716,
+            "low": 1030.9951,
+            "high": 1301.1382,
+            "n": 3,
+            "seed_values": [
+              1228.0,
+              1144.0,
+              1126.2
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1165.3333,
+            "ci95": 99.632,
+            "low": 1065.7014,
+            "high": 1264.9653,
+            "n": 3,
+            "seed_values": [
+              1207.0,
+              1127.0,
+              1162.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0003,
+            "ci95": 0.0,
+            "low": 0.0003,
+            "high": 0.0004,
+            "n": 3,
+            "seed_values": [
+              0.0003,
+              0.0003,
+              0.0003
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 10.8339,
+              "ci95": 1.3315,
+              "low": 9.5024,
+              "high": 12.1653,
+              "n": 3,
+              "seed_values": [
+                11.1864,
+                10.2171,
+                11.0981
+              ]
+            },
+            "protein": {
+              "mean": 10.2712,
+              "ci95": 0.0,
+              "low": 10.2712,
+              "high": 10.2712,
+              "n": 3,
+              "seed_values": [
+                10.2712,
+                10.2712,
+                10.2712
+              ]
+            },
+            "carbs": {
+              "mean": 11.3051,
+              "ci95": 1.5283,
+              "low": 9.7768,
+              "high": 12.8333,
+              "n": 3,
+              "seed_values": [
+                11.1245,
+                11.9903,
+                10.8004
+              ]
+            },
+            "fat": {
+              "mean": 21.9076,
+              "ci95": 0.534,
+              "low": 21.3736,
+              "high": 22.4416,
+              "n": 3,
+              "seed_values": [
+                22.0317,
+                21.6594,
+                22.0317
+              ]
+            }
+          }
+        },
+        "B_gemini_grounded": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 83.1224,
+            "ci95": 26.9685,
+            "low": 56.1538,
+            "high": 110.0909,
+            "n": 3,
+            "seed_values": [
+              92.0697,
+              86.2513,
+              71.0461
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 16.8776,
+            "ci95": 26.9685,
+            "low": -10.0909,
+            "high": 43.8462,
+            "n": 3,
+            "seed_values": [
+              7.9303,
+              13.7487,
+              28.9539
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 93.3333,
+            "ci95": 28.6867,
+            "low": 64.6467,
+            "high": 122.02,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              80.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 13.3333,
+            "ci95": 28.6867,
+            "low": -15.3533,
+            "high": 42.02,
+            "n": 3,
+            "seed_values": [
+              20.0,
+              0.0,
+              20.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 4871.4667,
+            "ci95": 11721.0767,
+            "low": -6849.61,
+            "high": 16592.5434,
+            "n": 3,
+            "seed_values": [
+              3203.8,
+              1213.8,
+              10196.8
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1367.0,
+            "ci95": 396.538,
+            "low": 970.462,
+            "high": 1763.538,
+            "n": 3,
+            "seed_values": [
+              1500.0,
+              1190.0,
+              1411.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0405,
+            "ci95": 0.1328,
+            "low": -0.0923,
+            "high": 0.1733,
+            "n": 3,
+            "seed_values": [
+              0.1012,
+              0.0004,
+              0.0199
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 15.361,
+              "ci95": 25.7286,
+              "low": -10.3676,
+              "high": 41.0896,
+              "n": 3,
+              "seed_values": [
+                6.7373,
+                12.4981,
+                26.8476
+              ]
+            },
+            "protein": {
+              "mean": 15.5129,
+              "ci95": 26.4152,
+              "low": -10.9024,
+              "high": 41.9281,
+              "n": 3,
+              "seed_values": [
+                8.159,
+                10.6753,
+                27.7042
+              ]
+            },
+            "carbs": {
+              "mean": 13.6477,
+              "ci95": 27.3868,
+              "low": -13.739,
+              "high": 41.0345,
+              "n": 3,
+              "seed_values": [
+                5.6686,
+                9.0482,
+                26.2264
+              ]
+            },
+            "fat": {
+              "mean": 22.9889,
+              "ci95": 29.6677,
+              "low": -6.6788,
+              "high": 52.6566,
+              "n": 3,
+              "seed_values": [
+                11.1564,
+                22.7731,
+                35.0373
+              ]
+            }
+          }
+        },
+        "C_ironfeed": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 99.7755,
+            "ci95": 0.0,
+            "low": 99.7755,
+            "high": 99.7755,
+            "n": 3,
+            "seed_values": [
+              99.7755,
+              99.7755,
+              99.7755
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 0.2245,
+            "ci95": 0.0,
+            "low": 0.2245,
+            "high": 0.2245,
+            "n": 3,
+            "seed_values": [
+              0.2245,
+              0.2245,
+              0.2245
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 0.0527,
+              "ci95": 0.0,
+              "low": 0.0527,
+              "high": 0.0527,
+              "n": 3,
+              "seed_values": [
+                0.0527,
+                0.0527,
+                0.0527
+              ]
+            },
+            "protein": {
+              "mean": 0.7888,
+              "ci95": 0.0,
+              "low": 0.7888,
+              "high": 0.7888,
+              "n": 3,
+              "seed_values": [
+                0.7888,
+                0.7888,
+                0.7888
+              ]
+            },
+            "carbs": {
+              "mean": 0.0032,
+              "ci95": 0.0,
+              "low": 0.0032,
+              "high": 0.0032,
+              "n": 3,
+              "seed_values": [
+                0.0032,
+                0.0032,
+                0.0032
+              ]
+            },
+            "fat": {
+              "mean": 0.0535,
+              "ci95": 0.0,
+              "low": 0.0535,
+              "high": 0.0535,
+              "n": 3,
+              "seed_values": [
+                0.0535,
+                0.0535,
+                0.0535
+              ]
+            }
+          }
+        }
+      },
+      "chain_restaurant": {
+        "A_plain_gemini": {
+          "evaluation_count": 30,
+          "truth_evaluation_count": 30,
+          "accuracy_pct": {
+            "mean": 92.5386,
+            "ci95": 0.2324,
+            "low": 92.3061,
+            "high": 92.771,
+            "n": 3,
+            "seed_values": [
+              92.6018,
+              92.5828,
+              92.4311
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 7.4614,
+            "ci95": 0.2324,
+            "low": 7.229,
+            "high": 7.6939,
+            "n": 3,
+            "seed_values": [
+              7.3982,
+              7.4172,
+              7.5689
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 30.0,
+            "ci95": 0.0,
+            "low": 30.0,
+            "high": 30.0,
+            "n": 3,
+            "seed_values": [
+              30.0,
+              30.0,
+              30.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 1141.5,
+            "ci95": 383.1585,
+            "low": 758.3415,
+            "high": 1524.6585,
+            "n": 3,
+            "seed_values": [
+              1314.6,
+              1091.2,
+              1018.7
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1047.3333,
+            "ci95": 180.3385,
+            "low": 866.9948,
+            "high": 1227.6719,
+            "n": 3,
+            "seed_values": [
+              1114.0,
+              1058.0,
+              970.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0003,
+            "ci95": 0.0,
+            "low": 0.0003,
+            "high": 0.0003,
+            "n": 3,
+            "seed_values": [
+              0.0003,
+              0.0003,
+              0.0003
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 4.1215,
+              "ci95": 0.1095,
+              "low": 4.012,
+              "high": 4.2309,
+              "n": 3,
+              "seed_values": [
+                4.0706,
+                4.1469,
+                4.1469
+              ]
+            },
+            "protein": {
+              "mean": 7.4541,
+              "ci95": 0.0,
+              "low": 7.4541,
+              "high": 7.4541,
+              "n": 3,
+              "seed_values": [
+                7.4541,
+                7.4541,
+                7.4541
+              ]
+            },
+            "carbs": {
+              "mean": 8.424,
+              "ci95": 0.4219,
+              "low": 8.0021,
+              "high": 8.8458,
+              "n": 3,
+              "seed_values": [
+                8.3259,
+                8.3259,
+                8.62
+              ]
+            },
+            "fat": {
+              "mean": 9.8462,
+              "ci95": 0.4482,
+              "low": 9.398,
+              "high": 10.2944,
+              "n": 3,
+              "seed_values": [
+                9.742,
+                9.742,
+                10.0545
+              ]
+            }
+          }
+        },
+        "B_gemini_grounded": {
+          "evaluation_count": 30,
+          "truth_evaluation_count": 30,
+          "accuracy_pct": {
+            "mean": 95.4658,
+            "ci95": 1.3558,
+            "low": 94.1101,
+            "high": 96.8216,
+            "n": 3,
+            "seed_values": [
+              95.6893,
+              94.8438,
+              95.8644
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 4.5342,
+            "ci95": 1.3558,
+            "low": 3.1784,
+            "high": 5.8899,
+            "n": 3,
+            "seed_values": [
+              4.3107,
+              5.1562,
+              4.1356
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 66.6667,
+            "ci95": 14.3433,
+            "low": 52.3233,
+            "high": 81.01,
+            "n": 3,
+            "seed_values": [
+              70.0,
+              60.0,
+              70.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 1816.5667,
+            "ci95": 391.1797,
+            "low": 1425.3869,
+            "high": 2207.7464,
+            "n": 3,
+            "seed_values": [
+              1943.6,
+              1640.4,
+              1865.7
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1898.6667,
+            "ci95": 159.6868,
+            "low": 1738.9799,
+            "high": 2058.3535,
+            "n": 3,
+            "seed_values": [
+              1964.0,
+              1835.5,
+              1896.5
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0125,
+            "ci95": 0.0053,
+            "low": 0.0072,
+            "high": 0.0178,
+            "n": 3,
+            "seed_values": [
+              0.0144,
+              0.0101,
+              0.013
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 2.8694,
+              "ci95": 0.7156,
+              "low": 2.1538,
+              "high": 3.585,
+              "n": 3,
+              "seed_values": [
+                2.9961,
+                2.5397,
+                3.0724
+              ]
+            },
+            "protein": {
+              "mean": 3.732,
+              "ci95": 0.2764,
+              "low": 3.4556,
+              "high": 4.0084,
+              "n": 3,
+              "seed_values": [
+                3.7538,
+                3.6115,
+                3.8308
+              ]
+            },
+            "carbs": {
+              "mean": 4.876,
+              "ci95": 3.5934,
+              "low": 1.2826,
+              "high": 8.4694,
+              "n": 3,
+              "seed_values": [
+                4.1189,
+                6.5439,
+                3.9653
+              ]
+            },
+            "fat": {
+              "mean": 6.6592,
+              "ci95": 2.8682,
+              "low": 3.791,
+              "high": 9.5273,
+              "n": 3,
+              "seed_values": [
+                6.374,
+                7.9295,
+                5.674
+              ]
+            }
+          }
+        },
+        "C_ironfeed": {
+          "evaluation_count": 30,
+          "truth_evaluation_count": 30,
+          "accuracy_pct": {
+            "mean": 97.2714,
+            "ci95": 0.5811,
+            "low": 96.6903,
+            "high": 97.8525,
+            "n": 3,
+            "seed_values": [
+              97.1364,
+              97.1364,
+              97.5415
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 2.7286,
+            "ci95": 0.5811,
+            "low": 2.1475,
+            "high": 3.3097,
+            "n": 3,
+            "seed_values": [
+              2.8636,
+              2.8636,
+              2.4585
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 53.3333,
+            "ci95": 14.3433,
+            "low": 38.99,
+            "high": 67.6767,
+            "n": 3,
+            "seed_values": [
+              50.0,
+              50.0,
+              60.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 30360.3333,
+            "ci95": 1398.9411,
+            "low": 28961.3923,
+            "high": 31759.2744,
+            "n": 3,
+            "seed_values": [
+              30400.1,
+              29778.4,
+              30902.5
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 31048.5,
+            "ci95": 2889.5288,
+            "low": 28158.9712,
+            "high": 33938.0288,
+            "n": 3,
+            "seed_values": [
+              29812.5,
+              32121.5,
+              31211.5
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0011,
+            "ci95": 0.0,
+            "low": 0.0011,
+            "high": 0.0011,
+            "n": 3,
+            "seed_values": [
+              0.0011,
+              0.0011,
+              0.0011
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 2.1769,
+              "ci95": 0.683,
+              "low": 1.4939,
+              "high": 2.8599,
+              "n": 3,
+              "seed_values": [
+                2.3356,
+                2.3356,
+                1.8595
+              ]
+            },
+            "protein": {
+              "mean": 1.8966,
+              "ci95": 0.4946,
+              "low": 1.402,
+              "high": 2.3911,
+              "n": 3,
+              "seed_values": [
+                2.0115,
+                2.0115,
+                1.6667
+              ]
+            },
+            "carbs": {
+              "mean": 1.6372,
+              "ci95": 0.3498,
+              "low": 1.2874,
+              "high": 1.9871,
+              "n": 3,
+              "seed_values": [
+                1.7185,
+                1.7185,
+                1.4746
+              ]
+            },
+            "fat": {
+              "mean": 5.2037,
+              "ci95": 0.7969,
+              "low": 4.4069,
+              "high": 6.0006,
+              "n": 3,
+              "seed_values": [
+                5.3889,
+                5.3889,
+                4.8333
+              ]
+            }
+          }
+        }
+      },
+      "home_cooked": {
+        "A_plain_gemini": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 47.8797,
+            "ci95": 3.1252,
+            "low": 44.7544,
+            "high": 51.0049,
+            "n": 3,
+            "seed_values": [
+              46.7235,
+              47.6962,
+              49.2193
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 155.0136,
+            "ci95": 16.877,
+            "low": 138.1366,
+            "high": 171.8906,
+            "n": 3,
+            "seed_values": [
+              161.9143,
+              154.7935,
+              148.3329
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 2689.6,
+            "ci95": 591.3996,
+            "low": 2098.2004,
+            "high": 3280.9996,
+            "n": 3,
+            "seed_values": [
+              2964.2,
+              2563.0,
+              2541.6
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 2706.6667,
+            "ci95": 526.8105,
+            "low": 2179.8561,
+            "high": 3233.4772,
+            "n": 3,
+            "seed_values": [
+              2927.0,
+              2689.0,
+              2504.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0006,
+            "ci95": 0.0,
+            "low": 0.0006,
+            "high": 0.0006,
+            "n": 3,
+            "seed_values": [
+              0.0006,
+              0.0006,
+              0.0006
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 66.589,
+              "ci95": 14.6409,
+              "low": 51.9481,
+              "high": 81.2299,
+              "n": 3,
+              "seed_values": [
+                73.2386,
+                64.5162,
+                62.0122
+              ]
+            },
+            "protein": {
+              "mean": 75.8744,
+              "ci95": 4.9137,
+              "low": 70.9607,
+              "high": 80.7882,
+              "n": 3,
+              "seed_values": [
+                78.0472,
+                75.3973,
+                74.1788
+              ]
+            },
+            "carbs": {
+              "mean": 52.7925,
+              "ci95": 22.9356,
+              "low": 29.8569,
+              "high": 75.7281,
+              "n": 3,
+              "seed_values": [
+                62.6802,
+                51.2992,
+                44.3981
+              ]
+            },
+            "fat": {
+              "mean": 424.7985,
+              "ci95": 26.8966,
+              "low": 397.9019,
+              "high": 451.6951,
+              "n": 3,
+              "seed_values": [
+                433.6912,
+                427.9615,
+                412.7428
+              ]
+            }
+          }
+        },
+        "B_gemini_grounded": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 43.5712,
+            "ci95": 3.4215,
+            "low": 40.1497,
+            "high": 46.9927,
+            "n": 3,
+            "seed_values": [
+              42.1863,
+              44.9406,
+              43.5867
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 170.1252,
+            "ci95": 6.1279,
+            "low": 163.9973,
+            "high": 176.2531,
+            "n": 3,
+            "seed_values": [
+              172.6838,
+              169.9295,
+              167.7623
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 100.0,
+            "ci95": 0.0,
+            "low": 100.0,
+            "high": 100.0,
+            "n": 3,
+            "seed_values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 2644.6667,
+            "ci95": 406.6783,
+            "low": 2237.9884,
+            "high": 3051.345,
+            "n": 3,
+            "seed_values": [
+              2635.4,
+              2485.8,
+              2812.8
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 2635.0,
+            "ci95": 349.3389,
+            "low": 2285.6611,
+            "high": 2984.3389,
+            "n": 3,
+            "seed_values": [
+              2794.0,
+              2527.0,
+              2584.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0006,
+            "ci95": 0.0,
+            "low": 0.0006,
+            "high": 0.0006,
+            "n": 3,
+            "seed_values": [
+              0.0006,
+              0.0006,
+              0.0006
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 77.3698,
+              "ci95": 3.7582,
+              "low": 73.6116,
+              "high": 81.128,
+              "n": 3,
+              "seed_values": [
+                79.1124,
+                76.604,
+                76.3931
+              ]
+            },
+            "protein": {
+              "mean": 82.0996,
+              "ci95": 3.1472,
+              "low": 78.9524,
+              "high": 85.2468,
+              "n": 3,
+              "seed_values": [
+                82.831,
+                80.6368,
+                82.831
+              ]
+            },
+            "carbs": {
+              "mean": 56.5029,
+              "ci95": 3.6306,
+              "low": 52.8722,
+              "high": 60.1335,
+              "n": 3,
+              "seed_values": [
+                58.0838,
+                56.2234,
+                55.2014
+              ]
+            },
+            "fat": {
+              "mean": 464.5286,
+              "ci95": 17.8848,
+              "low": 446.6438,
+              "high": 482.4134,
+              "n": 3,
+              "seed_values": [
+                470.7082,
+                466.2539,
+                456.6237
+              ]
+            }
+          }
+        },
+        "C_ironfeed": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 15,
+          "accuracy_pct": {
+            "mean": 44.7973,
+            "ci95": 4.7491,
+            "low": 40.0482,
+            "high": 49.5463,
+            "n": 3,
+            "seed_values": [
+              43.5467,
+              43.8474,
+              46.9978
+            ]
+          },
+          "overall_mape_pct": {
+            "mean": 75.1503,
+            "ci95": 4.7491,
+            "low": 70.4013,
+            "high": 79.8994,
+            "n": 3,
+            "seed_values": [
+              76.4009,
+              76.1002,
+              72.9498
+            ]
+          },
+          "coverage_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": 0.0,
+            "ci95": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 3,
+            "seed_values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_latency_ms": {
+            "mean": 11177.6,
+            "ci95": 1483.4468,
+            "low": 9694.1532,
+            "high": 12661.0468,
+            "n": 3,
+            "seed_values": [
+              11830.4,
+              11043.4,
+              10659.0
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 9805.0,
+            "ci95": 979.2548,
+            "low": 8825.7452,
+            "high": 10784.2548,
+            "n": 3,
+            "seed_values": [
+              10060.0,
+              10004.0,
+              9351.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0031,
+            "ci95": 0.0,
+            "low": 0.0031,
+            "high": 0.0031,
+            "n": 3,
+            "seed_values": [
+              0.0031,
+              0.0031,
+              0.0031
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": 46.8886,
+              "ci95": 5.3145,
+              "low": 41.5741,
+              "high": 52.2031,
+              "n": 3,
+              "seed_values": [
+                48.3599,
+                47.8712,
+                44.4346
+              ]
+            },
+            "protein": {
+              "mean": 70.4724,
+              "ci95": 1.6573,
+              "low": 68.8152,
+              "high": 72.1297,
+              "n": 3,
+              "seed_values": [
+                70.8096,
+                70.9037,
+                69.7041
+              ]
+            },
+            "carbs": {
+              "mean": 47.841,
+              "ci95": 9.103,
+              "low": 38.738,
+              "high": 56.944,
+              "n": 3,
+              "seed_values": [
+                48.945,
+                50.8262,
+                43.7517
+              ]
+            },
+            "fat": {
+              "mean": 135.3992,
+              "ci95": 4.6307,
+              "low": 130.7686,
+              "high": 140.0299,
+              "n": 3,
+              "seed_values": [
+                137.4892,
+                134.7996,
+                133.9089
+              ]
+            }
+          }
+        }
+      },
+      "ambiguous": {
+        "A_plain_gemini": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 0,
+          "accuracy_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "overall_mape_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "coverage_rate_pct": {
+            "mean": 80.0,
+            "ci95": 0.0,
+            "low": 80.0,
+            "high": 80.0,
+            "n": 3,
+            "seed_values": [
+              80.0,
+              80.0,
+              80.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "mean_latency_ms": {
+            "mean": 1378.0667,
+            "ci95": 69.9372,
+            "low": 1308.1294,
+            "high": 1448.0039,
+            "n": 3,
+            "seed_values": [
+              1346.8,
+              1401.4,
+              1386.0
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1081.6667,
+            "ci95": 188.6189,
+            "low": 893.0477,
+            "high": 1270.2856,
+            "n": 3,
+            "seed_values": [
+              994.0,
+              1126.0,
+              1125.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0003,
+            "ci95": 0.0,
+            "low": 0.0003,
+            "high": 0.0003,
+            "n": 3,
+            "seed_values": [
+              0.0003,
+              0.0003,
+              0.0003
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "protein": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "carbs": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "fat": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            }
+          }
+        },
+        "B_gemini_grounded": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 0,
+          "accuracy_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "overall_mape_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "coverage_rate_pct": {
+            "mean": 80.0,
+            "ci95": 0.0,
+            "low": 80.0,
+            "high": 80.0,
+            "n": 3,
+            "seed_values": [
+              80.0,
+              80.0,
+              80.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "mean_latency_ms": {
+            "mean": 1982.1333,
+            "ci95": 611.7517,
+            "low": 1370.3816,
+            "high": 2593.885,
+            "n": 3,
+            "seed_values": [
+              2092.6,
+              1700.0,
+              2153.8
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 1954.3333,
+            "ci95": 303.225,
+            "low": 1651.1083,
+            "high": 2257.5583,
+            "n": 3,
+            "seed_values": [
+              1851.0,
+              1923.0,
+              2089.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.0087,
+            "ci95": 0.0069,
+            "low": 0.0018,
+            "high": 0.0157,
+            "n": 3,
+            "seed_values": [
+              0.0115,
+              0.0059,
+              0.0087
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "protein": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "carbs": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "fat": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            }
+          }
+        },
+        "C_ironfeed": {
+          "evaluation_count": 15,
+          "truth_evaluation_count": 0,
+          "accuracy_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "overall_mape_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "coverage_rate_pct": {
+            "mean": 66.6667,
+            "ci95": 28.6867,
+            "low": 37.98,
+            "high": 95.3533,
+            "n": 3,
+            "seed_values": [
+              60.0,
+              60.0,
+              80.0
+            ]
+          },
+          "near_exact_rate_pct": {
+            "mean": null,
+            "ci95": null,
+            "low": null,
+            "high": null,
+            "n": 0,
+            "seed_values": []
+          },
+          "mean_latency_ms": {
+            "mean": 20933.0667,
+            "ci95": 8956.5908,
+            "low": 11976.4759,
+            "high": 29889.6575,
+            "n": 3,
+            "seed_values": [
+              19862.2,
+              24952.4,
+              17984.6
+            ]
+          },
+          "median_latency_ms": {
+            "mean": 5119.3333,
+            "ci95": 5339.4667,
+            "low": -220.1333,
+            "high": 10458.8,
+            "n": 3,
+            "seed_values": [
+              5204.0,
+              7225.0,
+              2929.0
+            ]
+          },
+          "mean_cost_usd": {
+            "mean": 0.002,
+            "ci95": 0.0002,
+            "low": 0.0018,
+            "high": 0.0022,
+            "n": 3,
+            "seed_values": [
+              0.002,
+              0.002,
+              0.0019
+            ]
+          },
+          "macro_mape_pct": {
+            "calories": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "protein": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "carbs": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            },
+            "fat": {
+              "mean": null,
+              "ci95": null,
+              "low": null,
+              "high": null,
+              "n": 0,
+              "seed_values": []
+            }
+          }
+        }
+      }
+    },
+    "prior_v4_comparison": {
+      "C_ironfeed": {
+        "prior_v4_accuracy_pct": 84.4,
+        "observed_accuracy_pct": 87.8231,
+        "swing_pp": 3.423,
+        "flagged_gt_5pp": false,
+        "possible_explanation": null
+      },
+      "B_gemini_grounded": {
+        "prior_v4_accuracy_pct": 60.0,
+        "observed_accuracy_pct": 78.4315,
+        "swing_pp": 18.431,
+        "flagged_gt_5pp": true,
+        "possible_explanation": "Likely due to live web/model/source changes, image-photo replacement, or production resolver behavior on frozen cases."
+      },
+      "A_plain_gemini": {
+        "prior_v4_accuracy_pct": 44.9,
+        "observed_accuracy_pct": 70.2682,
+        "swing_pp": 25.368,
+        "flagged_gt_5pp": true,
+        "possible_explanation": "Likely due to live web/model/source changes, image-photo replacement, or production resolver behavior on frozen cases."
+      }
+    }
+  },
+  "pipeline_c_calibration": {
+    "tier_distribution": {
+      "llm_estimate": 6,
+      "corroborated_web": 3,
+      "unresolved": 20,
+      "exact_official": 61
+    },
+    "per_tier": {
+      "corroborated_web": {
+        "evaluation_count": 3,
+        "case_count": 1,
+        "mape_pct": null,
+        "near_exact_rate_pct": null,
+        "tier_label_correctness_rate_pct": 0.0
+      },
+      "exact_official": {
+        "evaluation_count": 61,
+        "case_count": 21,
+        "mape_pct": 1.4204,
+        "near_exact_rate_pct": 76.6667,
+        "tier_label_correctness_rate_pct": 98.3607
+      },
+      "llm_estimate": {
+        "evaluation_count": 6,
+        "case_count": 2,
+        "mape_pct": null,
+        "near_exact_rate_pct": null,
+        "tier_label_correctness_rate_pct": 0.0
+      },
+      "unresolved": {
+        "evaluation_count": 20,
+        "case_count": 7,
+        "mape_pct": 75.1503,
+        "near_exact_rate_pct": 0.0,
+        "tier_label_correctness_rate_pct": 25.0
+      }
+    },
+    "tier_label_correctness_rate_pct": 72.2222,
+    "monotonicity_check": {
+      "passed": false,
+      "reason": "Missing numeric MAPE for tier(s): corroborated_web, llm_estimate"
+    }
+  },
+  "repeat_10": {
+    "cold_pass": {
+      "A_plain_gemini": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 67.1501,
+          "ci95": 1.621,
+          "low": 65.5291,
+          "high": 68.7711,
+          "n": 3,
+          "seed_values": [
+            66.535,
+            67.0809,
+            67.8345
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 84.2965,
+          "ci95": 8.504,
+          "low": 75.7925,
+          "high": 92.8005,
+          "n": 3,
+          "seed_values": [
+            87.7839,
+            84.164,
+            80.9416
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "low": 100.0,
+          "high": 100.0,
+          "n": 3,
+          "seed_values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "n": 3,
+          "seed_values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 1899.8667,
+          "ci95": 207.0103,
+          "low": 1692.8564,
+          "high": 2106.8769,
+          "n": 3,
+          "seed_values": [
+            1955.8,
+            1804.1,
+            1939.7
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 1717.1667,
+          "ci95": 113.5776,
+          "low": 1603.5891,
+          "high": 1830.7442,
+          "n": 3,
+          "seed_values": [
+            1754.0,
+            1666.0,
+            1731.5
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0005,
+          "ci95": 0.0,
+          "low": 0.0005,
+          "high": 0.0005,
+          "n": 3,
+          "seed_values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 38.7114,
+            "ci95": 7.5997,
+            "low": 31.1117,
+            "high": 46.3111,
+            "n": 3,
+            "seed_values": [
+              42.2125,
+              37.3667,
+              36.5551
+            ]
+          },
+          "protein": {
+            "mean": 43.0728,
+            "ci95": 2.4569,
+            "low": 40.616,
+            "high": 45.5297,
+            "n": 3,
+            "seed_values": [
+              44.1592,
+              42.8343,
+              42.225
+            ]
+          },
+          "carbs": {
+            "mean": 32.0488,
+            "ci95": 11.5886,
+            "low": 20.4601,
+            "high": 43.6374,
+            "n": 3,
+            "seed_values": [
+              36.9023,
+              31.6447,
+              27.5993
+            ]
+          },
+          "fat": {
+            "mean": 223.353,
+            "ci95": 13.3832,
+            "low": 209.9698,
+            "high": 236.7363,
+            "n": 3,
+            "seed_values": [
+              227.8614,
+              224.8104,
+              217.3872
+            ]
+          }
+        }
+      },
+      "B_gemini_grounded": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 65.9795,
+          "ci95": 2.2393,
+          "low": 63.7402,
+          "high": 68.2188,
+          "n": 3,
+          "seed_values": [
+            66.4078,
+            64.9438,
+            66.5869
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 87.7029,
+          "ci95": 3.6287,
+          "low": 84.0742,
+          "high": 91.3316,
+          "n": 3,
+          "seed_values": [
+            86.0164,
+            88.5616,
+            88.5307
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "low": 100.0,
+          "high": 100.0,
+          "n": 3,
+          "seed_values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 3.3333,
+          "ci95": 14.3433,
+          "low": -11.01,
+          "high": 17.6767,
+          "n": 3,
+          "seed_values": [
+            10.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 3360.5333,
+          "ci95": 4195.1145,
+          "low": -834.5811,
+          "high": 7555.6478,
+          "n": 3,
+          "seed_values": [
+            5245.7,
+            1986.6,
+            2849.3
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 2101.1667,
+          "ci95": 800.2928,
+          "low": 1300.8739,
+          "high": 2901.4594,
+          "n": 3,
+          "seed_values": [
+            2300.0,
+            1729.5,
+            2274.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0467,
+          "ci95": 0.1337,
+          "low": -0.087,
+          "high": 0.1804,
+          "n": 3,
+          "seed_values": [
+            0.1069,
+            0.0033,
+            0.0299
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 38.1071,
+            "ci95": 2.6319,
+            "low": 35.4752,
+            "high": 40.739,
+            "n": 3,
+            "seed_values": [
+              37.4338,
+              39.3283,
+              37.5593
+            ]
+          },
+          "protein": {
+            "mean": 43.9118,
+            "ci95": 2.9012,
+            "low": 41.0106,
+            "high": 46.813,
+            "n": 3,
+            "seed_values": [
+              44.1401,
+              44.9486,
+              42.6467
+            ]
+          },
+          "carbs": {
+            "mean": 27.8513,
+            "ci95": 8.5645,
+            "low": 19.2868,
+            "high": 36.4159,
+            "n": 3,
+            "seed_values": [
+              25.6001,
+              26.1338,
+              31.8201
+            ]
+          },
+          "fat": {
+            "mean": 240.9413,
+            "ci95": 8.9765,
+            "low": 231.9647,
+            "high": 249.9178,
+            "n": 3,
+            "seed_values": [
+              236.8916,
+              243.8356,
+              242.0966
+            ]
+          }
+        }
+      },
+      "C_ironfeed": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 74.3514,
+          "ci95": 7.9271,
+          "low": 66.4242,
+          "high": 82.2785,
+          "n": 3,
+          "seed_values": [
+            72.315,
+            72.7103,
+            78.0288
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 38.3116,
+          "ci95": 2.506,
+          "low": 35.8057,
+          "high": 40.8176,
+          "n": 3,
+          "seed_values": [
+            39.0804,
+            38.6851,
+            37.1695
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 53.3333,
+          "ci95": 14.3433,
+          "low": 38.99,
+          "high": 67.6767,
+          "n": 3,
+          "seed_values": [
+            50.0,
+            50.0,
+            60.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 50.0,
+          "ci95": 0.0,
+          "low": 50.0,
+          "high": 50.0,
+          "n": 3,
+          "seed_values": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 5465.7333,
+          "ci95": 2375.4613,
+          "low": 3090.272,
+          "high": 7841.1947,
+          "n": 3,
+          "seed_values": [
+            5773.8,
+            4393.5,
+            6229.9
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 4062.5,
+          "ci95": 538.9168,
+          "low": 3523.5832,
+          "high": 4601.4168,
+          "n": 3,
+          "seed_values": [
+            4159.5,
+            3814.0,
+            4214.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0015,
+          "ci95": 0.0001,
+          "low": 0.0014,
+          "high": 0.0016,
+          "n": 3,
+          "seed_values": [
+            0.0015,
+            0.0016,
+            0.0015
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 22.1183,
+            "ci95": 10.6084,
+            "low": 11.5099,
+            "high": 32.7267,
+            "n": 3,
+            "seed_values": [
+              24.7868,
+              24.3747,
+              17.1933
+            ]
+          },
+          "protein": {
+            "mean": 34.2363,
+            "ci95": 9.3991,
+            "low": 24.8372,
+            "high": 43.6354,
+            "n": 3,
+            "seed_values": [
+              36.4532,
+              36.3878,
+              29.8678
+            ]
+          },
+          "carbs": {
+            "mean": 19.2879,
+            "ci95": 11.334,
+            "low": 7.9539,
+            "high": 30.6219,
+            "n": 3,
+            "seed_values": [
+              22.8106,
+              20.9188,
+              14.1344
+            ]
+          },
+          "fat": {
+            "mean": 77.6041,
+            "ci95": 21.2754,
+            "low": 56.3287,
+            "high": 98.8795,
+            "n": 3,
+            "seed_values": [
+              72.271,
+              73.059,
+              87.4822
+            ]
+          }
+        }
+      }
+    },
+    "warm_pass": {
+      "A_plain_gemini": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 67.1501,
+          "ci95": 1.621,
+          "low": 65.5291,
+          "high": 68.7711,
+          "n": 3,
+          "seed_values": [
+            66.535,
+            67.0809,
+            67.8345
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 84.2965,
+          "ci95": 8.504,
+          "low": 75.7925,
+          "high": 92.8005,
+          "n": 3,
+          "seed_values": [
+            87.7839,
+            84.164,
+            80.9416
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "low": 100.0,
+          "high": 100.0,
+          "n": 3,
+          "seed_values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "n": 3,
+          "seed_values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 1952.5333,
+          "ci95": 423.7782,
+          "low": 1528.7552,
+          "high": 2376.3115,
+          "n": 3,
+          "seed_values": [
+            1755.9,
+            2060.8,
+            2040.9
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 1904.3333,
+          "ci95": 934.6696,
+          "low": 969.6637,
+          "high": 2839.0029,
+          "n": 3,
+          "seed_values": [
+            1604.5,
+            1782.0,
+            2326.5
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0005,
+          "ci95": 0.0,
+          "low": 0.0005,
+          "high": 0.0005,
+          "n": 3,
+          "seed_values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 38.7114,
+            "ci95": 7.5997,
+            "low": 31.1117,
+            "high": 46.3111,
+            "n": 3,
+            "seed_values": [
+              42.2125,
+              37.3667,
+              36.5551
+            ]
+          },
+          "protein": {
+            "mean": 43.0728,
+            "ci95": 2.4569,
+            "low": 40.616,
+            "high": 45.5297,
+            "n": 3,
+            "seed_values": [
+              44.1592,
+              42.8343,
+              42.225
+            ]
+          },
+          "carbs": {
+            "mean": 32.0488,
+            "ci95": 11.5886,
+            "low": 20.4601,
+            "high": 43.6374,
+            "n": 3,
+            "seed_values": [
+              36.9023,
+              31.6447,
+              27.5993
+            ]
+          },
+          "fat": {
+            "mean": 223.353,
+            "ci95": 13.3832,
+            "low": 209.9698,
+            "high": 236.7363,
+            "n": 3,
+            "seed_values": [
+              227.8614,
+              224.8104,
+              217.3872
+            ]
+          }
+        }
+      },
+      "B_gemini_grounded": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 66.4041,
+          "ci95": 1.9502,
+          "low": 64.4539,
+          "high": 68.3543,
+          "n": 3,
+          "seed_values": [
+            67.2183,
+            65.652,
+            66.342
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 86.9848,
+          "ci95": 2.4479,
+          "low": 84.5369,
+          "high": 89.4328,
+          "n": 3,
+          "seed_values": [
+            85.9141,
+            87.8534,
+            87.1871
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 100.0,
+          "ci95": 0.0,
+          "low": 100.0,
+          "high": 100.0,
+          "n": 3,
+          "seed_values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 6.6667,
+          "ci95": 28.6867,
+          "low": -22.02,
+          "high": 35.3533,
+          "n": 3,
+          "seed_values": [
+            20.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 2607.3,
+          "ci95": 1202.0471,
+          "low": 1405.2529,
+          "high": 3809.3471,
+          "n": 3,
+          "seed_values": [
+            3166.0,
+            2326.7,
+            2329.2
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 2056.5,
+          "ci95": 936.2536,
+          "low": 1120.2464,
+          "high": 2992.7536,
+          "n": 3,
+          "seed_values": [
+            2378.5,
+            1642.0,
+            2149.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0248,
+          "ci95": 0.0352,
+          "low": -0.0105,
+          "high": 0.06,
+          "n": 3,
+          "seed_values": [
+            0.0411,
+            0.0159,
+            0.0173
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 37.5251,
+            "ci95": 3.2088,
+            "low": 34.3162,
+            "high": 40.7339,
+            "n": 3,
+            "seed_values": [
+              37.0431,
+              38.9884,
+              36.5437
+            ]
+          },
+          "protein": {
+            "mean": 43.9157,
+            "ci95": 0.9326,
+            "low": 42.9831,
+            "high": 44.8483,
+            "n": 3,
+            "seed_values": [
+              44.1749,
+              43.4852,
+              44.0869
+            ]
+          },
+          "carbs": {
+            "mean": 27.2924,
+            "ci95": 4.7083,
+            "low": 22.5841,
+            "high": 32.0007,
+            "n": 3,
+            "seed_values": [
+              28.3531,
+              25.1044,
+              28.4198
+            ]
+          },
+          "fat": {
+            "mean": 239.2062,
+            "ci95": 12.1579,
+            "low": 227.0483,
+            "high": 251.3642,
+            "n": 3,
+            "seed_values": [
+              234.0851,
+              243.8356,
+              239.6981
+            ]
+          }
+        }
+      },
+      "C_ironfeed": {
+        "evaluation_count": 30,
+        "truth_evaluation_count": 30,
+        "accuracy_pct": {
+          "mean": 74.4943,
+          "ci95": 9.1435,
+          "low": 65.3508,
+          "high": 83.6378,
+          "n": 3,
+          "seed_values": [
+            71.1463,
+            73.9014,
+            78.4352
+          ]
+        },
+        "overall_mape_pct": {
+          "mean": 36.7471,
+          "ci95": 4.5671,
+          "low": 32.18,
+          "high": 41.3142,
+          "n": 3,
+          "seed_values": [
+            38.8275,
+            36.0724,
+            35.3414
+          ]
+        },
+        "coverage_rate_pct": {
+          "mean": 53.3333,
+          "ci95": 14.3433,
+          "low": 38.99,
+          "high": 67.6767,
+          "n": 3,
+          "seed_values": [
+            50.0,
+            50.0,
+            60.0
+          ]
+        },
+        "near_exact_rate_pct": {
+          "mean": 50.0,
+          "ci95": 0.0,
+          "low": 50.0,
+          "high": 50.0,
+          "n": 3,
+          "seed_values": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "mean_latency_ms": {
+          "mean": 5570.1667,
+          "ci95": 2003.344,
+          "low": 3566.8227,
+          "high": 7573.5106,
+          "n": 3,
+          "seed_values": [
+            4639.1,
+            6045.7,
+            6025.7
+          ]
+        },
+        "median_latency_ms": {
+          "mean": 3656.8333,
+          "ci95": 2403.8634,
+          "low": 1252.9699,
+          "high": 6060.6967,
+          "n": 3,
+          "seed_values": [
+            3083.5,
+            4774.0,
+            3113.0
+          ]
+        },
+        "mean_cost_usd": {
+          "mean": 0.0016,
+          "ci95": 0.0002,
+          "low": 0.0014,
+          "high": 0.0018,
+          "n": 3,
+          "seed_values": [
+            0.0016,
+            0.0015,
+            0.0017
+          ]
+        },
+        "macro_mape_pct": {
+          "calories": {
+            "mean": 20.6251,
+            "ci95": 11.8011,
+            "low": 8.824,
+            "high": 32.4263,
+            "n": 3,
+            "seed_values": [
+              24.7372,
+              21.7127,
+              15.4255
+            ]
+          },
+          "protein": {
+            "mean": 33.3168,
+            "ci95": 9.5965,
+            "low": 23.7203,
+            "high": 42.9133,
+            "n": 3,
+            "seed_values": [
+              36.0899,
+              34.9557,
+              28.9048
+            ]
+          },
+          "carbs": {
+            "mean": 19.9684,
+            "ci95": 15.2288,
+            "low": 4.7396,
+            "high": 35.1973,
+            "n": 3,
+            "seed_values": [
+              25.7671,
+              20.5844,
+              13.5537
+            ]
+          },
+          "fat": {
+            "mean": 73.078,
+            "ci95": 22.4801,
+            "low": 50.5979,
+            "high": 95.5581,
+            "n": 3,
+            "seed_values": [
+              68.7157,
+              67.0369,
+              83.4816
+            ]
+          }
+        }
+      }
+    }
+  },
+  "reproducibility": {
+    "compared_evaluations": 450,
+    "flagged_evaluations": 135
+  }
+}

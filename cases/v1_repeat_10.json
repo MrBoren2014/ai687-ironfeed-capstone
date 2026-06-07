@@ -1,0 +1,68 @@
+{
+  "repeat_benchmark_id": "ai687_capstone_v1_repeat_10",
+  "frozen_on": "2026-05-23",
+  "timezone": "America/Los_Angeles",
+  "status": "frozen_and_used_for_corrected_run",
+  "based_on": "v1_frozen_30.json",
+  "selection_note": "This repeat set uses the 5 home-cooked image plates and 5 explicit-gram common-ingredient home meals from the frozen 30-case benchmark for cold-pass and warm-pass preset stability measurement.",
+  "repeat_protocol": {
+    "passes": [
+      "cold",
+      "warm"
+    ],
+    "expected_use": "Run each repeat case twice per pipeline and seed: first as a cold pass, then as a warm pass after the system has had the opportunity to cache/preset the meal representation.",
+    "do_not_modify_between_runs": true
+  },
+  "repeat_cases": [
+    {
+      "repeat_case_id": "repeat_usda_chicken_rice_broccoli",
+      "source_case_id": "usda_chicken_rice_broccoli",
+      "repeat_group": "common_ingredient_home_meal"
+    },
+    {
+      "repeat_case_id": "repeat_usda_salmon_sweet_potato_broccoli",
+      "source_case_id": "usda_salmon_sweet_potato_broccoli",
+      "repeat_group": "common_ingredient_home_meal"
+    },
+    {
+      "repeat_case_id": "repeat_usda_greek_yogurt_banana_oats",
+      "source_case_id": "usda_greek_yogurt_banana_oats",
+      "repeat_group": "common_ingredient_home_meal"
+    },
+    {
+      "repeat_case_id": "repeat_usda_lentil_rice_avocado_bowl",
+      "source_case_id": "usda_lentil_rice_avocado_bowl",
+      "repeat_group": "common_ingredient_home_meal"
+    },
+    {
+      "repeat_case_id": "repeat_usda_eggs_sweet_potato_broccoli",
+      "source_case_id": "usda_eggs_sweet_potato_broccoli",
+      "repeat_group": "common_ingredient_home_meal"
+    },
+    {
+      "repeat_case_id": "repeat_home_chicken_rice_broccoli_image",
+      "source_case_id": "home_chicken_rice_broccoli_image",
+      "repeat_group": "home_cooked_image_plate"
+    },
+    {
+      "repeat_case_id": "repeat_home_salmon_sweet_potato_broccoli_image",
+      "source_case_id": "home_salmon_sweet_potato_broccoli_image",
+      "repeat_group": "home_cooked_image_plate"
+    },
+    {
+      "repeat_case_id": "repeat_home_egg_avocado_banana_image",
+      "source_case_id": "home_egg_avocado_banana_image",
+      "repeat_group": "home_cooked_image_plate"
+    },
+    {
+      "repeat_case_id": "repeat_home_lentil_rice_broccoli_image",
+      "source_case_id": "home_lentil_rice_broccoli_image",
+      "repeat_group": "home_cooked_image_plate"
+    },
+    {
+      "repeat_case_id": "repeat_home_greek_yogurt_banana_oats_image",
+      "source_case_id": "home_greek_yogurt_banana_oats_image",
+      "repeat_group": "home_cooked_image_plate"
+    }
+  ]
+}

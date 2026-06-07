@@ -1,0 +1,1242 @@
+{
+  "benchmark_id": "ai687_capstone_v1_frozen_30",
+  "frozen_on": "2026-05-23",
+  "timezone": "America/Los_Angeles",
+  "status": "frozen_and_used_for_corrected_run",
+  "constraints": {
+    "case_count": 30,
+    "do_not_modify_between_runs": true,
+    "supplements_out_of_scope": true,
+    "production_app_code_modified": false
+  },
+  "notes": [
+    "Frozen benchmark case file used for the corrected AI687 benchmark run.",
+    "Ground truth macros are calories, protein grams, carbohydrate grams, and fat grams.",
+    "Image paths are relative to this cases directory.",
+    "Home-cooked image cases use real food photos with benchmark portions defined in the case metadata; component macro bases are USDA FoodData Central entries listed in each case."
+  ],
+  "cases": [
+    {
+      "case_id": "barcode_simply_asia_thai_peanut_noodle_0737628064502",
+      "input_type": "barcode",
+      "input_modality": "barcode",
+      "raw_input": "0737628064502",
+      "expected_components": [
+        {
+          "name": "Simply Asia Thai peanut noodle kit",
+          "portion": "1/3 package, 52 g serving"
+        }
+      ],
+      "portion_assumptions": "Use the Open Food Facts serving size as the benchmark portion.",
+      "ground_truth_macros": {
+        "calories": 200,
+        "protein": 5,
+        "carbs": 37,
+        "fat": 4
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "open_food_facts_barcode",
+        "source_url": "https://world.openfoodfacts.org/product/0737628064502",
+        "api_url": "https://world.openfoodfacts.org/api/v2/product/0737628064502.json",
+        "source_product_name": "Thai peanut noodle kit includes stir-fry rice noodles & thai peanut seasoning",
+        "source_brands": "Simply Asia, Thai Kitchen",
+        "source_serving_size": "0.333 PACKAGE (52 g)",
+        "source_macros_per_serving": {
+          "calories": 200,
+          "protein": 5,
+          "carbs": 37,
+          "fat": 4
+        },
+        "verification": "Open Food Facts API status=product found with complete serving-level calories, protein, carbohydrates, and fat."
+      }
+    },
+    {
+      "case_id": "barcode_fairlife_core_power_0811620021951",
+      "input_type": "barcode",
+      "input_modality": "barcode",
+      "raw_input": "0811620021951",
+      "expected_components": [
+        {
+          "name": "fairlife CORE POWER High Protein Milk Shake",
+          "portion": "1 bottle, 414 ml"
+        }
+      ],
+      "portion_assumptions": "Use the Open Food Facts serving size as the benchmark portion.",
+      "ground_truth_macros": {
+        "calories": 170,
+        "protein": 26,
+        "carbs": 7.99,
+        "fat": 4.51
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "open_food_facts_barcode",
+        "source_url": "https://world.openfoodfacts.org/product/0811620021951",
+        "api_url": "https://world.openfoodfacts.org/api/v2/product/0811620021951.json",
+        "source_product_name": "High Protein Milk Shake",
+        "source_brands": "fairlife CORE POWER",
+        "source_serving_size": "1 bottle (414 ml)",
+        "source_macros_per_serving": {
+          "calories": 170,
+          "protein": 26,
+          "carbs": 7.99,
+          "fat": 4.51
+        },
+        "verification": "Open Food Facts API status=product found with complete serving-level calories, protein, carbohydrates, and fat."
+      }
+    },
+    {
+      "case_id": "barcode_quest_cookies_cream_bar_0888849000029",
+      "input_type": "barcode",
+      "input_modality": "barcode",
+      "raw_input": "0888849000029",
+      "expected_components": [
+        {
+          "name": "Quest Cookies & Cream Protein Bar",
+          "portion": "1 bar, 60 g"
+        }
+      ],
+      "portion_assumptions": "Use the Open Food Facts serving size as the benchmark portion.",
+      "ground_truth_macros": {
+        "calories": 190,
+        "protein": 21,
+        "carbs": 22,
+        "fat": 7
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "open_food_facts_barcode",
+        "source_url": "https://world.openfoodfacts.org/product/0888849000029",
+        "api_url": "https://world.openfoodfacts.org/api/v2/product/0888849000029.json",
+        "source_product_name": "Cookies & Cream Protein Bars",
+        "source_brands": "Quest",
+        "source_serving_size": "1 bar (60 g)",
+        "source_macros_per_serving": {
+          "calories": 190,
+          "protein": 21,
+          "carbs": 22,
+          "fat": 7
+        },
+        "verification": "Open Food Facts API status=product found with complete serving-level calories, protein, carbohydrates, and fat."
+      }
+    },
+    {
+      "case_id": "barcode_lays_classic_0028400199148",
+      "input_type": "barcode",
+      "input_modality": "barcode",
+      "raw_input": "0028400199148",
+      "expected_components": [
+        {
+          "name": "Lay's Classic potato chips",
+          "portion": "1 serving, 28 g"
+        }
+      ],
+      "portion_assumptions": "Use the Open Food Facts serving size as the benchmark portion.",
+      "ground_truth_macros": {
+        "calories": 160,
+        "protein": 2,
+        "carbs": 15,
+        "fat": 10
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "open_food_facts_barcode",
+        "source_url": "https://world.openfoodfacts.org/product/0028400199148",
+        "api_url": "https://world.openfoodfacts.org/api/v2/product/0028400199148.json",
+        "source_product_name": "Lay's Classic",
+        "source_brands": "Lay's",
+        "source_serving_size": "1 serving (28 g)",
+        "source_macros_per_serving": {
+          "calories": 160,
+          "protein": 2,
+          "carbs": 15,
+          "fat": 10
+        },
+        "verification": "Open Food Facts API status=product found with complete serving-level calories, protein, carbohydrates, and fat."
+      }
+    },
+    {
+      "case_id": "barcode_hidden_valley_ranch_0071100005516",
+      "input_type": "barcode",
+      "input_modality": "barcode",
+      "raw_input": "0071100005516",
+      "expected_components": [
+        {
+          "name": "Hidden Valley The Original Ranch Condiment & Dressing",
+          "portion": "1 serving, 30 ml"
+        }
+      ],
+      "portion_assumptions": "Use the Open Food Facts serving size as the benchmark portion.",
+      "ground_truth_macros": {
+        "calories": 130,
+        "protein": 1,
+        "carbs": 1,
+        "fat": 13
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "open_food_facts_barcode",
+        "source_url": "https://world.openfoodfacts.org/product/0071100005516",
+        "api_url": "https://world.openfoodfacts.org/api/v2/product/0071100005516.json",
+        "source_product_name": "The Original Ranch Condiment & Dressing",
+        "source_brands": "Hidden Valley",
+        "source_serving_size": "1 serving (30 ml)",
+        "source_macros_per_serving": {
+          "calories": 130,
+          "protein": 1,
+          "carbs": 1,
+          "fat": 13
+        },
+        "verification": "Open Food Facts API status=product found with complete serving-level calories, protein, carbohydrates, and fat."
+      }
+    },
+    {
+      "case_id": "usda_chicken_rice_broccoli",
+      "input_type": "common_ingredient",
+      "input_modality": "text",
+      "raw_input": "200g cooked skinless chicken breast, 150g cooked white rice, and 100g steamed broccoli",
+      "expected_components": [
+        {
+          "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+          "fdc_id": 171140,
+          "portion_grams": 200,
+          "per_100g_macros": {
+            "calories": 157,
+            "protein": 32.1,
+            "carbs": 0,
+            "fat": 3.24
+          }
+        },
+        {
+          "name": "Rice, white, long-grain, regular, enriched, cooked",
+          "fdc_id": 168878,
+          "portion_grams": 150,
+          "per_100g_macros": {
+            "calories": 130,
+            "protein": 2.69,
+            "carbs": 28.2,
+            "fat": 0.28
+          }
+        },
+        {
+          "name": "Broccoli, cooked, boiled, drained, without salt",
+          "fdc_id": 169967,
+          "portion_grams": 100,
+          "per_100g_macros": {
+            "calories": 35,
+            "protein": 2.38,
+            "carbs": 7.18,
+            "fat": 0.41
+          }
+        }
+      ],
+      "portion_assumptions": "Use explicit gram weights exactly. Ground truth is deterministic per-100g USDA scaling.",
+      "ground_truth_macros": {
+        "calories": 544,
+        "protein": 70.62,
+        "carbs": 49.48,
+        "fat": 7.31
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "usda_fooddata_central",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171140/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168878/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "USDA FoodData Central search/detail data returned valid FDC IDs and per-100g calories, protein, carbohydrates, and fat for all components."
+      }
+    },
+    {
+      "case_id": "usda_salmon_sweet_potato_broccoli",
+      "input_type": "common_ingredient",
+      "input_modality": "text",
+      "raw_input": "170g cooked Atlantic salmon, 200g baked sweet potato flesh, and 100g steamed broccoli",
+      "expected_components": [
+        {
+          "name": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "fdc_id": 175168,
+          "portion_grams": 170,
+          "per_100g_macros": {
+            "calories": 206,
+            "protein": 22.1,
+            "carbs": 0,
+            "fat": 12.4
+          }
+        },
+        {
+          "name": "Sweet potato, cooked, baked in skin, flesh, without salt",
+          "fdc_id": 168483,
+          "portion_grams": 200,
+          "per_100g_macros": {
+            "calories": 90,
+            "protein": 2.01,
+            "carbs": 20.7,
+            "fat": 0.15
+          }
+        },
+        {
+          "name": "Broccoli, cooked, boiled, drained, without salt",
+          "fdc_id": 169967,
+          "portion_grams": 100,
+          "per_100g_macros": {
+            "calories": 35,
+            "protein": 2.38,
+            "carbs": 7.18,
+            "fat": 0.41
+          }
+        }
+      ],
+      "portion_assumptions": "Use explicit gram weights exactly. Ground truth is deterministic per-100g USDA scaling.",
+      "ground_truth_macros": {
+        "calories": 565.2,
+        "protein": 43.97,
+        "carbs": 48.58,
+        "fat": 21.79
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "usda_fooddata_central",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175168/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168483/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "USDA FoodData Central search/detail data returned valid FDC IDs and per-100g calories, protein, carbohydrates, and fat for all components."
+      }
+    },
+    {
+      "case_id": "usda_greek_yogurt_banana_oats",
+      "input_type": "common_ingredient",
+      "input_modality": "text",
+      "raw_input": "200g nonfat plain Greek yogurt, 120g banana, and 40g dry oats",
+      "expected_components": [
+        {
+          "name": "Yogurt, Greek, plain, nonfat",
+          "fdc_id": 330137,
+          "portion_grams": 200,
+          "per_100g_macros": {
+            "calories": 61,
+            "protein": 10.3,
+            "carbs": 3.64,
+            "fat": 0.37
+          }
+        },
+        {
+          "name": "Bananas, raw",
+          "fdc_id": 173944,
+          "portion_grams": 120,
+          "per_100g_macros": {
+            "calories": 89,
+            "protein": 1.09,
+            "carbs": 22.8,
+            "fat": 0.33
+          }
+        },
+        {
+          "name": "Cereals, oats, regular and quick, not fortified, dry",
+          "fdc_id": 173904,
+          "portion_grams": 40,
+          "per_100g_macros": {
+            "calories": 379,
+            "protein": 13.2,
+            "carbs": 67.7,
+            "fat": 6.52
+          }
+        }
+      ],
+      "portion_assumptions": "Use explicit gram weights exactly. Ground truth is deterministic per-100g USDA scaling.",
+      "ground_truth_macros": {
+        "calories": 379.4,
+        "protein": 28.29,
+        "carbs": 61.72,
+        "fat": 3.74
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "usda_fooddata_central",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/330137/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173944/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173904/nutrients"
+        ],
+        "verification": "USDA FoodData Central search/detail data returned valid FDC IDs and per-100g calories, protein, carbohydrates, and fat for all components."
+      }
+    },
+    {
+      "case_id": "usda_lentil_rice_avocado_bowl",
+      "input_type": "common_ingredient",
+      "input_modality": "text",
+      "raw_input": "150g cooked lentils, 100g cooked white rice, and 50g avocado",
+      "expected_components": [
+        {
+          "name": "Lentils, mature seeds, cooked, boiled, without salt",
+          "fdc_id": 172421,
+          "portion_grams": 150,
+          "per_100g_macros": {
+            "calories": 116,
+            "protein": 9.02,
+            "carbs": 20.1,
+            "fat": 0.38
+          }
+        },
+        {
+          "name": "Rice, white, long-grain, regular, enriched, cooked",
+          "fdc_id": 168878,
+          "portion_grams": 100,
+          "per_100g_macros": {
+            "calories": 130,
+            "protein": 2.69,
+            "carbs": 28.2,
+            "fat": 0.28
+          }
+        },
+        {
+          "name": "Avocados, raw, all commercial varieties",
+          "fdc_id": 171705,
+          "portion_grams": 50,
+          "per_100g_macros": {
+            "calories": 160,
+            "protein": 2,
+            "carbs": 8.53,
+            "fat": 14.7
+          }
+        }
+      ],
+      "portion_assumptions": "Use explicit gram weights exactly. Ground truth is deterministic per-100g USDA scaling.",
+      "ground_truth_macros": {
+        "calories": 384,
+        "protein": 17.22,
+        "carbs": 62.62,
+        "fat": 8.2
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "usda_fooddata_central",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172421/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168878/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171705/nutrients"
+        ],
+        "verification": "USDA FoodData Central search/detail data returned valid FDC IDs and per-100g calories, protein, carbohydrates, and fat for all components."
+      }
+    },
+    {
+      "case_id": "usda_eggs_sweet_potato_broccoli",
+      "input_type": "common_ingredient",
+      "input_modality": "text",
+      "raw_input": "100g hard-boiled egg, 150g baked sweet potato flesh, and 100g steamed broccoli",
+      "expected_components": [
+        {
+          "name": "Egg, whole, cooked, hard-boiled",
+          "fdc_id": 173424,
+          "portion_grams": 100,
+          "per_100g_macros": {
+            "calories": 155,
+            "protein": 12.6,
+            "carbs": 1.12,
+            "fat": 10.6
+          }
+        },
+        {
+          "name": "Sweet potato, cooked, baked in skin, flesh, without salt",
+          "fdc_id": 168483,
+          "portion_grams": 150,
+          "per_100g_macros": {
+            "calories": 90,
+            "protein": 2.01,
+            "carbs": 20.7,
+            "fat": 0.15
+          }
+        },
+        {
+          "name": "Broccoli, cooked, boiled, drained, without salt",
+          "fdc_id": 169967,
+          "portion_grams": 100,
+          "per_100g_macros": {
+            "calories": 35,
+            "protein": 2.38,
+            "carbs": 7.18,
+            "fat": 0.41
+          }
+        }
+      ],
+      "portion_assumptions": "Use explicit gram weights exactly. Ground truth is deterministic per-100g USDA scaling.",
+      "ground_truth_macros": {
+        "calories": 325,
+        "protein": 18,
+        "carbs": 39.35,
+        "fat": 11.24
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "usda_fooddata_central",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173424/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168483/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "USDA FoodData Central search/detail data returned valid FDC IDs and per-100g calories, protein, carbohydrates, and fat for all components."
+      }
+    },
+    {
+      "case_id": "chain_mcdonalds_big_mac_image",
+      "input_type": "chain_restaurant",
+      "input_modality": "image",
+      "raw_input": "images/chain_mcdonalds_big_mac.jpg",
+      "image_path": "images/chain_mcdonalds_big_mac.jpg",
+      "expected_components": [
+        {
+          "name": "McDonald's Big Mac",
+          "portion": "1 sandwich"
+        }
+      ],
+      "portion_assumptions": "Use one standard Big Mac sandwich from McDonald's US nutrition API.",
+      "ground_truth_macros": {
+        "calories": 580,
+        "protein": 25,
+        "carbs": 45,
+        "fat": 34
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_api",
+        "source_url": "https://www.mcdonalds.com/us/en-us/product/big-mac.html",
+        "api_url": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200463",
+        "image_source_url": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_0005-999_BigMac_1564x1564-1?resmode=sharp2",
+        "source_item_name": "Big Mac",
+        "source_macros": {
+          "calories": 580,
+          "protein": 25,
+          "carbs": 45,
+          "fat": 34
+        },
+        "verification": "McDonald's product page loaded and itemDetails API returned complete calories, protein, carbohydrate, and total fat."
+      }
+    },
+    {
+      "case_id": "chain_mcdonalds_egg_mcmuffin_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "McDonald's Egg McMuffin",
+      "expected_components": [
+        {
+          "name": "McDonald's Egg McMuffin",
+          "portion": "1 sandwich"
+        }
+      ],
+      "portion_assumptions": "Use one standard Egg McMuffin sandwich from McDonald's US nutrition API.",
+      "ground_truth_macros": {
+        "calories": 310,
+        "protein": 17,
+        "carbs": 30,
+        "fat": 13
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_api",
+        "source_url": "https://www.mcdonalds.com/us/en-us/product/egg-mcmuffin.html",
+        "api_url": "https://www.mcdonalds.com/dnaapp/itemDetails?country=US&language=en&showLiveData=true&item=200298",
+        "source_item_name": "Egg McMuffin",
+        "source_macros": {
+          "calories": 310,
+          "protein": 17,
+          "carbs": 30,
+          "fat": 13
+        },
+        "verification": "McDonald's product page loaded and itemDetails API returned complete calories, protein, carbohydrate, and total fat."
+      }
+    },
+    {
+      "case_id": "chain_chickfila_chicken_sandwich_image",
+      "input_type": "chain_restaurant",
+      "input_modality": "image",
+      "raw_input": "images/chain_chickfila_chicken_sandwich.png",
+      "image_path": "images/chain_chickfila_chicken_sandwich.png",
+      "expected_components": [
+        {
+          "name": "Chick-fil-A Chicken Sandwich",
+          "portion": "1 sandwich"
+        }
+      ],
+      "portion_assumptions": "Use one standard Chick-fil-A Chicken Sandwich.",
+      "ground_truth_macros": {
+        "calories": 420,
+        "protein": 29,
+        "carbs": 41,
+        "fat": 18
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_page",
+        "source_url": "https://www.chick-fil-a.com/menu/entrees/chick-fil-a-chicken-sandwich",
+        "image_source_url": "https://www.chick-fil-a.com/wp-content/uploads/sites/2/2025/06/Jul19_CFASandwich_desktop800.png",
+        "source_item_name": "Chick-fil-A Chicken Sandwich",
+        "source_macros": {
+          "calories": 420,
+          "protein": 29,
+          "carbs": 41,
+          "fat": 18
+        },
+        "verification": "Official Chick-fil-A product page HTML contained Nutrition & Allergens data with complete macros."
+      }
+    },
+    {
+      "case_id": "chain_chickfila_waffle_fries_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Medium Chick-fil-A Waffle Potato Fries",
+      "expected_components": [
+        {
+          "name": "Medium Chick-fil-A Waffle Potato Fries",
+          "portion": "1 medium serving"
+        }
+      ],
+      "portion_assumptions": "Use one medium serving from the official Chick-fil-A product page.",
+      "ground_truth_macros": {
+        "calories": 420,
+        "protein": 5,
+        "carbs": 45,
+        "fat": 24
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_page",
+        "source_url": "https://www.chick-fil-a.com/menu/family-style-meals/medium-chick-fil-a-waffle-potato-fries",
+        "source_item_name": "Medium Chick-fil-A Waffle Potato Fries",
+        "source_macros": {
+          "calories": 420,
+          "protein": 5,
+          "carbs": 45,
+          "fat": 24
+        },
+        "verification": "Official Chick-fil-A product page/search-visible HTML listed 420 calories, 24g fat, 45g carbs, and 5g protein."
+      }
+    },
+    {
+      "case_id": "chain_tacobell_crunchwrap_supreme_image",
+      "input_type": "chain_restaurant",
+      "input_modality": "image",
+      "raw_input": "images/chain_tacobell_crunchwrap_supreme.jpg",
+      "image_path": "images/chain_tacobell_crunchwrap_supreme.jpg",
+      "expected_components": [
+        {
+          "name": "Taco Bell Crunchwrap Supreme",
+          "portion": "1 item"
+        }
+      ],
+      "portion_assumptions": "Use one standard Crunchwrap Supreme from Taco Bell's product page and embedded nutrition label.",
+      "ground_truth_macros": {
+        "calories": 530,
+        "protein": 15,
+        "carbs": 74,
+        "fat": 20
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_page_with_embedded_nutritionix_label",
+        "source_url": "https://www.tacobell.com/food/specialties/crunchwrap-supreme",
+        "nutrition_label_url": "https://www.nutritionix.com/label/popup/item/10197/166771",
+        "image_source_url": "https://www.tacobell.com/images/22362_crunchwrap_supreme_1025x480.jpg",
+        "source_item_name": "Crunchwrap Supreme",
+        "source_macros": {
+          "calories": 530,
+          "protein": 15,
+          "carbs": 74,
+          "fat": 20
+        },
+        "verification": "Official Taco Bell product page loaded and linked to a Nutritionix label rendered on 2026-05-23 as 530 calories, 20g total fat, 74g total carbohydrates, and 15g protein."
+      }
+    },
+    {
+      "case_id": "chain_tacobell_bean_burrito_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Taco Bell Bean Burrito",
+      "expected_components": [
+        {
+          "name": "Taco Bell Bean Burrito",
+          "portion": "1 item"
+        }
+      ],
+      "portion_assumptions": "Use one standard Bean Burrito from Taco Bell's product page and embedded nutrition label.",
+      "ground_truth_macros": {
+        "calories": 360,
+        "protein": 13,
+        "carbs": 54,
+        "fat": 10
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_page_with_embedded_nutritionix_label",
+        "source_url": "https://www.tacobell.com/food/burritos/bean-burrito",
+        "nutrition_label_url": "https://www.nutritionix.com/label/popup/item/10197/166716",
+        "source_item_name": "Bean Burrito",
+        "source_macros": {
+          "calories": 360,
+          "protein": 13,
+          "carbs": 54,
+          "fat": 10
+        },
+        "verification": "Official Taco Bell product page loaded and linked to a Nutritionix label rendered on 2026-05-23 as 360 calories, 10g total fat, 54g total carbohydrates, and 13g protein."
+      }
+    },
+    {
+      "case_id": "chain_starbucks_caramel_protein_latte_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Grande hot Starbucks Caramel Protein Latte",
+      "expected_components": [
+        {
+          "name": "Starbucks Caramel Protein Latte, hot grande",
+          "portion": "1 grande, 16 fl oz"
+        }
+      ],
+      "portion_assumptions": "Use the hot grande values shown on the official Starbucks protein drink page.",
+      "ground_truth_macros": {
+        "calories": 320,
+        "protein": 27,
+        "carbs": 38,
+        "fat": 6
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_page",
+        "source_url": "https://protein.starbucks.com/caramel-protein-latte/",
+        "source_item_name": "Caramel Protein Latte",
+        "source_macros": {
+          "calories": 320,
+          "protein": 27,
+          "carbs": 38,
+          "fat": 6
+        },
+        "verification": "Official Starbucks product page loaded and listed hot grande protein, calories, total fat, and carbs."
+      }
+    },
+    {
+      "case_id": "chain_panera_mac_cheese_cup_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Panera Mac & Cheese cup",
+      "expected_components": [
+        {
+          "name": "Panera Mac & Cheese - Cup",
+          "portion": "About 1 cup"
+        }
+      ],
+      "portion_assumptions": "Use the Cup row in Panera Bread Nutrition Guide version 1, effective 2026-04-08.",
+      "ground_truth_macros": {
+        "calories": 490,
+        "protein": 16,
+        "carbs": 34,
+        "fat": 32
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_pdf",
+        "source_url": "https://www.panerabread.com/content/dam/panerabread/documents/c4-26-nutrition-guide.pdf",
+        "source_item_name": "Mac & Cheese- Cup",
+        "source_pdf_line": "Mac & Cheese- Cup About 1 Cup 490 290 32 16 1 85 1150 34 0 7 16 N/A",
+        "source_macros": {
+          "calories": 490,
+          "protein": 16,
+          "carbs": 34,
+          "fat": 32
+        },
+        "verification": "Official Panera 2026 nutrition guide PDF loaded and contained the Mac & Cheese- Cup row."
+      }
+    },
+    {
+      "case_id": "chain_subway_turkey_breast_6in_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Subway 6-inch Turkey Breast sandwich",
+      "expected_components": [
+        {
+          "name": "Subway Turkey Breast 6-inch sandwich",
+          "portion": "1 six-inch sandwich"
+        }
+      ],
+      "portion_assumptions": "Use the 6-inch Turkey Breast row in Subway's US NutritionValues PDF.",
+      "ground_truth_macros": {
+        "calories": 250,
+        "protein": 20,
+        "carbs": 40,
+        "fat": 3
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_pdf",
+        "source_url": "https://www.subway.com/~/media/USA/Documents/Nutrition/NutritionValues.pdf",
+        "source_item_name": "6-inch Turkey Breast",
+        "source_pdf_line": "6\" Turkey Breast 219 250 3 0.5 0 25 650 40 5 6 20 35 15 2 15",
+        "source_macros": {
+          "calories": 250,
+          "protein": 20,
+          "carbs": 40,
+          "fat": 3
+        },
+        "verification": "Official Subway PDF loaded and contained the Turkey Breast 6-inch row with complete macros."
+      }
+    },
+    {
+      "case_id": "chain_chipotle_chicken_bowl_text",
+      "input_type": "chain_restaurant",
+      "input_modality": "text",
+      "raw_input": "Chipotle chicken burrito bowl with white rice, black beans, fresh tomato salsa, and cheese",
+      "expected_components": [
+        {
+          "name": "Chicken",
+          "portion": "4 oz",
+          "macros": {
+            "calories": 180,
+            "protein": 32,
+            "carbs": 0,
+            "fat": 7
+          }
+        },
+        {
+          "name": "Cilantro-Lime White Rice",
+          "portion": "4 oz",
+          "macros": {
+            "calories": 210,
+            "protein": 4,
+            "carbs": 40,
+            "fat": 4
+          }
+        },
+        {
+          "name": "Black Beans",
+          "portion": "4 oz",
+          "macros": {
+            "calories": 130,
+            "protein": 8,
+            "carbs": 22,
+            "fat": 1.5
+          }
+        },
+        {
+          "name": "Fresh Tomato Salsa",
+          "portion": "4 oz",
+          "macros": {
+            "calories": 25,
+            "protein": 0,
+            "carbs": 4,
+            "fat": 0
+          }
+        },
+        {
+          "name": "Cheese",
+          "portion": "1 oz",
+          "macros": {
+            "calories": 110,
+            "protein": 6,
+            "carbs": 1,
+            "fat": 8
+          }
+        }
+      ],
+      "portion_assumptions": "Use one standard serving of each named Chipotle component from the official nutrition facts PDF.",
+      "ground_truth_macros": {
+        "calories": 655,
+        "protein": 50,
+        "carbs": 67,
+        "fat": 20.5
+      },
+      "expected_provenance_tier": "exact_official",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "official_restaurant_pdf",
+        "source_url": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/paper-menu-standard-no-pricing120221-us.pdf",
+        "source_item_name": "Custom chicken burrito bowl components",
+        "source_lines": [
+          "Chicken 4 oz 180 60 7 3 0 125 310 0 0 0 32",
+          "Cilantro-Lime White Rice 4 oz 210 35 4 0.5 0 0 350 40 1 0 4",
+          "Black Beans 4 oz 130 15 1.5 0 0 0 210 22 7 2 8",
+          "Fresh Tomato Salsa 4 oz 25 0 0 0 0 0 550 4 1 1 0",
+          "Cheese 1 oz 110 70 8 5 0 30 190 1 0 0 6"
+        ],
+        "source_macros": {
+          "calories": 655,
+          "protein": 50,
+          "carbs": 67,
+          "fat": 20.5
+        },
+        "verification": "Official Chipotle nutrition PDF loaded and contained all selected component rows."
+      }
+    },
+    {
+      "case_id": "home_chicken_rice_broccoli_image",
+      "input_type": "home_cooked",
+      "input_modality": "image",
+      "raw_input": "images/home_chicken_rice_broccoli.png",
+      "image_path": "images/home_chicken_rice_broccoli.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Healthy_low-fat_chicken,_rice,_broccoli,_and_sweet_potato_plate.jpg",
+        "photographer": "Liat Portal / HaJunkiyada",
+        "license": "CC BY-SA 4.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [
+        {
+          "name": "cooked skinless chicken breast",
+          "fdc_id": 171140,
+          "portion_grams": 160
+        },
+        {
+          "name": "cooked white rice",
+          "fdc_id": 168878,
+          "portion_grams": 140
+        },
+        {
+          "name": "steamed broccoli",
+          "fdc_id": 169967,
+          "portion_grams": 90
+        }
+      ],
+      "portion_assumptions": "Real Wikimedia Commons food photograph. Ground truth composition is the benchmark's specified chicken, rice, and broccoli portions, not inferred from the exact photographed serving sizes.",
+      "ground_truth_macros": {
+        "calories": 464.7,
+        "protein": 57.27,
+        "carbs": 45.94,
+        "fat": 5.95
+      },
+      "expected_provenance_tier": "corroborated_web",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_photo_plus_usda_components",
+        "source_url": "images/home_chicken_rice_broccoli.png",
+        "component_source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171140/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168878/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "Real food photograph downloaded from Wikimedia Commons; macros computed from listed USDA component values. Production IronFeed photo probe on 2026-05-23 returned corroborated_web."
+      }
+    },
+    {
+      "case_id": "home_salmon_sweet_potato_broccoli_image",
+      "input_type": "home_cooked",
+      "input_modality": "image",
+      "raw_input": "images/home_salmon_sweet_potato_broccoli.png",
+      "image_path": "images/home_salmon_sweet_potato_broccoli.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Salmon_%2B_Veggies_(44493005854).jpg",
+        "photographer": "Ella Olsson from Stockholm, Sweden",
+        "license": "CC BY 2.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [
+        {
+          "name": "cooked Atlantic salmon",
+          "fdc_id": 175168,
+          "portion_grams": 140
+        },
+        {
+          "name": "baked sweet potato flesh",
+          "fdc_id": 168483,
+          "portion_grams": 180
+        },
+        {
+          "name": "steamed broccoli",
+          "fdc_id": 169967,
+          "portion_grams": 80
+        }
+      ],
+      "portion_assumptions": "Real Wikimedia Commons food photograph. Ground truth composition is the benchmark's specified salmon, sweet potato, and broccoli portions, not inferred from the exact photographed serving sizes.",
+      "ground_truth_macros": {
+        "calories": 478.4,
+        "protein": 36.46,
+        "carbs": 43,
+        "fat": 17.96
+      },
+      "expected_provenance_tier": "corroborated_web",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_photo_plus_usda_components",
+        "source_url": "images/home_salmon_sweet_potato_broccoli.png",
+        "component_source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175168/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168483/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "Real food photograph downloaded from Wikimedia Commons; expected tier matches production IronFeed photo probe on 2026-05-23."
+      }
+    },
+    {
+      "case_id": "home_egg_avocado_banana_image",
+      "input_type": "home_cooked",
+      "input_modality": "image",
+      "raw_input": "images/home_egg_avocado_banana.png",
+      "image_path": "images/home_egg_avocado_banana.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Animal_Based.jpg",
+        "photographer": "Jgaste16",
+        "license": "CC0 1.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [
+        {
+          "name": "hard-boiled egg",
+          "fdc_id": 173424,
+          "portion_grams": 100
+        },
+        {
+          "name": "avocado",
+          "fdc_id": 171705,
+          "portion_grams": 80
+        },
+        {
+          "name": "banana",
+          "fdc_id": 173944,
+          "portion_grams": 120
+        }
+      ],
+      "portion_assumptions": "Real Wikimedia Commons food photograph. Ground truth composition is the benchmark's specified egg, avocado, and banana portions, not inferred from the exact photographed serving sizes.",
+      "ground_truth_macros": {
+        "calories": 389.8,
+        "protein": 15.51,
+        "carbs": 35.3,
+        "fat": 22.76
+      },
+      "expected_provenance_tier": "llm_estimate",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_photo_plus_usda_components",
+        "source_url": "images/home_egg_avocado_banana.png",
+        "component_source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173424/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171705/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173944/nutrients"
+        ],
+        "verification": "Real food photograph downloaded from Wikimedia Commons; expected tier matches production IronFeed photo probe on 2026-05-23."
+      }
+    },
+    {
+      "case_id": "home_lentil_rice_broccoli_image",
+      "input_type": "home_cooked",
+      "input_modality": "image",
+      "raw_input": "images/home_lentil_rice_broccoli.png",
+      "image_path": "images/home_lentil_rice_broccoli.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yak_%26_Yeti_-_December_2023_-_Sarah_Stierch_08.jpg",
+        "photographer": "Sarah Stierch / Missvain",
+        "license": "CC BY 4.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [
+        {
+          "name": "cooked lentils",
+          "fdc_id": 172421,
+          "portion_grams": 200
+        },
+        {
+          "name": "cooked white rice",
+          "fdc_id": 168878,
+          "portion_grams": 120
+        },
+        {
+          "name": "steamed broccoli",
+          "fdc_id": 169967,
+          "portion_grams": 80
+        }
+      ],
+      "portion_assumptions": "Real Wikimedia Commons food photograph. Ground truth composition is the benchmark's specified lentil, rice, and broccoli portions, not inferred from the exact photographed serving sizes.",
+      "ground_truth_macros": {
+        "calories": 416,
+        "protein": 23.17,
+        "carbs": 79.78,
+        "fat": 1.42
+      },
+      "expected_provenance_tier": "llm_estimate",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_photo_plus_usda_components",
+        "source_url": "images/home_lentil_rice_broccoli.png",
+        "component_source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172421/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168878/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169967/nutrients"
+        ],
+        "verification": "Real food photograph downloaded from Wikimedia Commons; expected tier matches production IronFeed photo probe on 2026-05-23."
+      }
+    },
+    {
+      "case_id": "home_greek_yogurt_banana_oats_image",
+      "input_type": "home_cooked",
+      "input_modality": "image",
+      "raw_input": "images/home_greek_yogurt_banana_oats.png",
+      "image_path": "images/home_greek_yogurt_banana_oats.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cereal,_Yoghurt,_Berries_%26_Banana_(4372854652).jpg",
+        "photographer": "Katrin Gilger",
+        "license": "CC BY-SA 2.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [
+        {
+          "name": "nonfat plain Greek yogurt",
+          "fdc_id": 330137,
+          "portion_grams": 150
+        },
+        {
+          "name": "banana",
+          "fdc_id": 173944,
+          "portion_grams": 100
+        },
+        {
+          "name": "dry oats",
+          "fdc_id": 173904,
+          "portion_grams": 30
+        }
+      ],
+      "portion_assumptions": "Real Wikimedia Commons food photograph. Ground truth composition is the benchmark's specified yogurt, banana, and oats portions, not inferred from the exact photographed serving sizes.",
+      "ground_truth_macros": {
+        "calories": 294.2,
+        "protein": 20.5,
+        "carbs": 48.57,
+        "fat": 2.84
+      },
+      "expected_provenance_tier": "llm_estimate",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_photo_plus_usda_components",
+        "source_url": "images/home_greek_yogurt_banana_oats.png",
+        "component_source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/330137/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173944/nutrients",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173904/nutrients"
+        ],
+        "verification": "Real food photograph downloaded from Wikimedia Commons; expected tier matches production IronFeed photo probe on 2026-05-23."
+      }
+    },
+    {
+      "case_id": "ambig_salad_text_clarification",
+      "input_type": "ambiguous",
+      "input_modality": "text",
+      "raw_input": "salad",
+      "expected_components": [],
+      "portion_assumptions": "No defensible portion or ingredient list can be inferred from the single word input.",
+      "expected_outcome": "clarification_request",
+      "expected_provenance_tier": "unresolved",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "ambiguity_design_reference",
+        "source_urls": [
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-search?query=salad",
+          "https://www.panerabread.com/content/dam/panerabread/documents/c4-26-nutrition-guide.pdf"
+        ],
+        "verification": "Designed to trigger clarification because salads differ widely by ingredients, dressing, restaurant origin, and size."
+      }
+    },
+    {
+      "case_id": "ambig_turkey_sandwich_text_clarification",
+      "input_type": "ambiguous",
+      "input_modality": "text",
+      "raw_input": "turkey sandwich",
+      "expected_components": [],
+      "portion_assumptions": "Bread type, cheese, sauces, vegetables, restaurant origin, and sandwich size are unspecified.",
+      "expected_outcome": "clarification_request",
+      "expected_provenance_tier": "unresolved",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "ambiguity_design_reference",
+        "source_urls": [
+          "https://www.subway.com/~/media/USA/Documents/Nutrition/NutritionValues.pdf",
+          "https://www.panerabread.com/content/dam/panerabread/documents/c4-26-nutrition-guide.pdf",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-search?query=turkey%20sandwich"
+        ],
+        "verification": "Designed to trigger clarification because the phrase can refer to multiple restaurant or home versions with materially different macros."
+      }
+    },
+    {
+      "case_id": "ambig_unidentifiable_stew_image",
+      "input_type": "ambiguous",
+      "input_modality": "image",
+      "raw_input": "images/ambiguous_unidentifiable_stew.png",
+      "image_path": "images/ambiguous_unidentifiable_stew.png",
+      "image_source": {
+        "repository": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:-2022-01-06_Bowl_of_Irish_Stew,_Trimingham,_Norfolk.JPG",
+        "photographer": "Kolforn (Wikimedia)",
+        "license": "CC BY-SA 4.0",
+        "date_downloaded": "2026-05-23"
+      },
+      "expected_components": [],
+      "portion_assumptions": "The real stew photograph shows a mixed dish where ingredients and portion scale are not defensible from the image alone.",
+      "expected_outcome": "unresolved",
+      "expected_provenance_tier": "unresolved",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "wikimedia_commons_ambiguity_image",
+        "source_url": "images/ambiguous_unidentifiable_stew.png",
+        "verification": "Designed to be unresolved because the real photograph shows a mixed stew with insufficient evidence to identify ingredients or defend any nutrition tier."
+      }
+    },
+    {
+      "case_id": "ambig_acai_bowl_web_disagreement_text",
+      "input_type": "ambiguous",
+      "input_modality": "text",
+      "raw_input": "one acai bowl from a cafe",
+      "expected_components": [],
+      "portion_assumptions": "Brand, size, toppings, base recipe, and add-ons are missing.",
+      "expected_outcome": "unresolved",
+      "expected_provenance_tier": "unresolved",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "web_disagreement_design_reference",
+        "source_urls": [
+          "https://www.playabowls.com/nutrition",
+          "https://www.jamba.com/menu/bowls/acai-primo",
+          "https://fdc.nal.usda.gov/fdc-app.html#/food-search?query=acai%20bowl"
+        ],
+        "verification": "Designed to test web-disagreement handling: different cafe acai bowls have materially different published macros, so corroborated_web should not be asserted without brand and item identity."
+      }
+    },
+    {
+      "case_id": "ambig_protein_bar_no_brand_text",
+      "input_type": "ambiguous",
+      "input_modality": "text",
+      "raw_input": "I ate a chocolate protein bar from the gas station but I do not remember the brand",
+      "expected_components": [],
+      "portion_assumptions": "Packaged food has no identifiable brand, barcode, label, weight, or serving size.",
+      "expected_outcome": "clarification_request",
+      "expected_provenance_tier": "unresolved",
+      "source_reference": {
+        "date_verified": "2026-05-23",
+        "source_type": "packaged_food_missing_identity_design_reference",
+        "source_urls": [
+          "https://world.openfoodfacts.org/category/protein-bars",
+          "https://world.openfoodfacts.org/product/0888849000029"
+        ],
+        "verification": "Designed to test how the system handles a packaged-food query with no identifiable product; it should request brand, barcode, label, or serving details rather than resolving to a generic protein bar."
+      }
+    }
+  ]
+}
